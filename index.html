@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Sunstone Partners — 2026 Initiative Tracker</title>
+<title>Sunstone Partners — Initiative Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── SUNSTONE COLOR SYSTEM ──────────────────────────────────────
@@ -51,6 +51,9 @@ input,select,textarea,button{font-family:var(--fb);}
 .tb:hover{color:rgba(240,237,232,0.85);background:rgba(255,255,255,0.05);}
 .tb.on{color:#F0EDE8;border-bottom-color:var(--orange);font-weight:600;}
 .hd-date{font-size:11px;color:#555;margin-left:14px;white-space:nowrap;flex-shrink:0;}
+.year-sel{background:#2A2A2A;color:#FFFFFF;border:1px solid #3A3A3A;border-radius:6px;padding:4px 8px;font-size:15px;font-weight:700;font-family:var(--fd);cursor:pointer;outline:none;margin:0 2px;}
+.year-sel:hover{border-color:#5A5A5A;}
+.year-sel:focus{border-color:var(--orange);}
 
 /* ── LAYOUT ──────────────────────────────────────────────────── */
 .ct{padding:22px 28px;max-width:1680px;margin:0 auto;}
@@ -271,15 +274,9 @@ input,select,textarea,button{font-family:var(--fb);}
       <div class="logo-text"><span class="lt1">SUNSTONE</span><span class="lt2">PARTNERS</span></div>
     </div>
     <div class="hd-divider"></div>
-    <span class="hd-subtitle">Ryan Andre · 2026 Initiatives</span>
+    <span class="hd-subtitle">Ryan Andre · <select id="year-sel" class="year-sel" onchange="setYear(this.value)" title="Plan year"></select> Initiatives</span>
   </div>
-  <div class="hd-r">
-    <button class="tb on" onclick="showTab('dashboard')">Dashboard</button>
-    <button class="tb" onclick="showTab('cost-out')">Cost Optimization</button>
-    <button class="tb" onclick="showTab('prime')">Prime Program</button>
-    <button class="tb" onclick="showTab('budget')">2027 Budget</button>
-    <button class="tb" onclick="showTab('full-year')">Full Year</button>
-  </div>
+  <div class="hd-r" id="hd-tabs"></div>
   <span class="hd-date" id="hd-date"></span>
   <button onclick="exportSnapshot()" style="background:var(--orange);color:#fff;border:none;border-radius:6px;padding:0 16px;height:32px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fb);display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;transition:opacity .15s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">⬇ Download index.html</button>
 </div>
@@ -305,7 +302,7 @@ input,select,textarea,button{font-family:var(--fb);}
       <div style="display:flex;gap:16px;align-items:flex-start;">
         <!-- Full Year donut -->
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;">
-          <span style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;">Full Year 2026</span>
+          <span id="donut-fy-label" style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;">Full Year</span>
           <div style="position:relative;width:100%;max-width:170px;">
             <svg id="donut-fy-svg" style="display:block;width:100%;overflow:visible;" viewBox="0 0 170 170"></svg>
             <div id="donut-fy-center" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;"></div>
@@ -332,7 +329,7 @@ input,select,textarea,button{font-family:var(--fb);}
   <!-- 2026 INITIATIVES — single unified card -->
   <div class="card">
     <div class="card-hdr" style="background:#1A1A1A;">
-      <div><div class="card-title" style="color:#FFFFFF;">2026 Initiatives</div></div>
+      <div><div class="card-title" id="init-title" style="color:#FFFFFF;">Initiatives</div></div>
       <div class="card-hdr-r" style="gap:10px;">
         <div style="display:flex;align-items:center;gap:6px;">
           <span style="font-size:10px;font-weight:600;color:#A8A8A8;text-transform:uppercase;letter-spacing:.05em;">Status</span>
@@ -393,7 +390,7 @@ input,select,textarea,button{font-family:var(--fb);}
 ══════════════════════════════════════════════════════════════ -->
 <div id="tab-full-year" class="section-hidden">
   <div class="page-head">
-    <h2>2026 Full Year Work Plan</h2>
+    <h2 id="fy-title">Full Year Work Plan</h2>
     <p>Fully editable · Status changes auto-update Dashboard · Priority: <strong>A</strong> = Non-negotiable · <strong>B</strong> = Important/recurring · <strong>C</strong> = As capacity allows</p>
   </div>
   <div class="card">
@@ -438,71 +435,8 @@ input,select,textarea,button{font-family:var(--fb);}
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-  COST OPTIMIZATION TAB
-══════════════════════════════════════════════════════════════ -->
-<div id="tab-cost-out" class="section-hidden">
-  <div class="plan-head">
-    <h2>Portfolio Cost Optimization Work Plan</h2>
-    <div class="plan-meta">
-      <span><strong>PM:</strong> Ryan Andre</span>
-      <span><strong>Start:</strong> Feb 23, 2026</span>
-      <span><strong>End:</strong> Oct 22, 2026</span>
-      <span><strong>Duration:</strong> ~8 months</span>
-    </div>
-  </div>
-  <div class="plan-status-bar">
-    <span class="psb-label">Program Status (syncs to Dashboard & Full Year):</span>
-    <select class="st-sel" id="cost-status-sel" onchange="syncProgStatus('cost-out',this.value);styleStatusSel(this)">
-      <option>Not Started</option><option selected>In Progress</option><option>On Hold</option><option>Complete</option><option>Blocked</option>
-    </select>
-    <span class="psb-last">Last updated: <span id="cost-last-upd">—</span></span>
-  </div>
-  <div id="cost-phase-container"><!-- phases injected by JS --></div>
-  <div class="log-section"><div class="log-title">Notes & Activity Log</div><div id="cost-log-list"></div><div class="log-add"><input class="log-input" id="cost-log-input" placeholder="Add note…" onkeydown="if(event.key==='Enter')addLog('cost')"><button class="log-btn" onclick="addLog('cost')">Add</button></div></div>
-</div>
-
-<!-- ══════════════════════════════════════════════════════════════
-  PRIME PROGRAM TAB
-══════════════════════════════════════════════════════════════ -->
-<div id="tab-prime" class="section-hidden">
-  <div class="plan-head">
-    <h2>Sunstone Prime Program Work Plan</h2>
-    <div class="plan-meta"><span><strong>PM:</strong> Ryan Andre</span><span><strong>Start:</strong> Mar 16, 2026</span><span><strong>Duration:</strong> ~13 Weeks</span></div>
-  </div>
-  <div class="plan-status-bar">
-    <span class="psb-label">Program Status:</span>
-    <select class="st-sel" id="prime-status-sel" onchange="syncProgStatus('prime',this.value);styleStatusSel(this)">
-      <option>Not Started</option><option selected>In Progress</option><option>On Hold</option><option>Complete</option><option>Blocked</option>
-    </select>
-    <span class="psb-last">Last updated: <span id="prime-last-upd">—</span></span>
-  </div>
-  <div id="prime-phase-container"></div>
-  <div class="log-section"><div class="log-title">Notes & Activity Log</div><div id="prime-log-list"></div><div class="log-add"><input class="log-input" id="prime-log-input" placeholder="Add note…" onkeydown="if(event.key==='Enter')addLog('prime')"><button class="log-btn" onclick="addLog('prime')">Add</button></div></div>
-</div>
-
-<!-- ══════════════════════════════════════════════════════════════
-  AI CLOSE CHALLENGE TAB
-══════════════════════════════════════════════════════════════ -->
-<!-- ══════════════════════════════════════════════════════════════
-  2027 BUDGET TAB
-══════════════════════════════════════════════════════════════ -->
-<div id="tab-budget" class="section-hidden">
-  <div class="plan-head">
-    <h2>2027 Budget Process Work Plan</h2>
-    <div class="plan-meta"><span><strong>PM:</strong> Ryan Andre</span><span><strong>Target Start:</strong> Sep 2026</span><span><strong>Category:</strong> Performance Monitoring</span><span><strong>Priority:</strong> A</span></div>
-  </div>
-  <div class="plan-status-bar">
-    <span class="psb-label">Program Status:</span>
-    <select class="st-sel" id="budget-status-sel" onchange="syncProgStatus('budget',this.value);styleStatusSel(this)">
-      <option selected>Not Started</option><option>In Progress</option><option>On Hold</option><option>Complete</option><option>Blocked</option>
-    </select>
-    <span class="psb-last">Last updated: <span id="budget-last-upd">—</span></span>
-  </div>
-  <div class="wip-banner">⚠️ <strong>Work in Progress</strong> — Placeholder built to match prior-year budget process. Will be finalized as we approach the Sep–Nov 2026 cycle.</div>
-  <div id="budget-phase-container"></div>
-  <div class="log-section"><div class="log-title">Notes & Activity Log</div><div id="budget-log-list"></div><div class="log-add"><input class="log-input" id="budget-log-input" placeholder="Add note…" onkeydown="if(event.key==='Enter')addLog('budget')"><button class="log-btn" onclick="addLog('budget')">Add</button></div></div>
-</div>
+<!-- WORKPLAN TABS: built per year from the data -->
+<div id="plan-tabs"></div>
 
 </div><!-- /ct -->
 <div class="save-ind" id="save-ind"><div class="save-dot"></div>Saved</div>
@@ -513,21 +447,65 @@ input,select,textarea,button{font-family:var(--fb);}
 // CONSTANTS
 // ═══════════════════════════════════════════════════════════════
 const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const CATS = ['Cost Optimization & M&A Integration','Finance Modernization','Performance Monitoring','Post-Close Onboarding','Fractional Leadership','Sunstone Portfolio Reporting','Other Internal'];
+const CATS = ['Cost Optimization & M&A Integration','Finance Modernization','Performance Monitoring','Post-Close Onboarding','Fractional Leadership','Sunstone Portfolio Reporting','Value Creation (VCP)','Other Internal'];
 const OWNERS = ['RA','SL','RA/SL','RA/Partner','RA/AGMAJ','PortCo CFO','TBD'];
 const STATUS_OPTS = ['Not Started','In Progress','On Hold','Complete','Blocked','Placeholder'];
+const TASK_STATUS_OPTS = ['Not Started','In Progress','Complete','On Hold','Blocked','On Track'];
 
 // ═══════════════════════════════════════════════════════════════
-// DATA — Portfolio programs (editable via Full Year)
+// DATA — one entry per plan year. "Download index.html" writes
+// every year's edits back between these two markers.
 // ═══════════════════════════════════════════════════════════════
-const portfolioPrograms = [{id:"cost-out",num:1,name:"Cost Optimization",cat:"Cost Optimization & M&A Integration",co:"Portfolio-Wide",pri:"A",status:"In Progress",drivers:"Margin Expansion, Visibility",alloc:[0,0.05,0.3,0.4,0.5,0.5,0.5,0.3,0.1,0.1,0.4,0.4],tab:"cost-out"},{id:"prime",num:2,name:"Sunstone Prime Program (Preferred Vendors)",cat:"Cost Optimization & M&A Integration",co:"Portfolio-Wide",pri:"A",status:"On Hold",drivers:"Margin Expansion, Reduced Deal Team Time",alloc:[0,0,0.1,0.15,0.1,0.1,0.1,0.05,0.05,0,0.05,0.05],tab:"prime"},{id:"budget",num:3,name:"2027 Budget Process",cat:"Performance Monitoring",co:"Portfolio-Wide",pri:"A",status:"In Progress",drivers:"Visibility, Risk Management, Exit Readiness",alloc:[0,0,0,0,0,0,0,0.2,0.1,0.1,0.1,0.1],tab:"budget"}];
+const YEARS = /*YEARS-DATA-START*/{"2026":{"plans":[{"id":"cost-out","label":"Cost Optimization","title":"Portfolio Cost Optimization Work Plan","logKey":"cost","lastUpd":"","meta":[["PM","Ryan Andre"],["Start","Feb 23, 2026"],["End","Oct 22, 2026"],["Duration","~8 months"]],"phases":[{"title":"Project Definition, Validation & Launch","status":"Complete","dates":"Feb 23 – Mar 13, 2026 · 3 Wks","tasks":[{"num":"1.1","task":"Partner short list, key questions and intros","status":"Complete","owner":"RA","start":"2026-02-23","end":"2026-02-27","dur":"5d","output":"Shortlist + intro calls completed"},{"num":"1.2","task":"NDAs signed; share high-level portfolio spend","status":"Complete","owner":"RA","start":"2026-03-02","end":"2026-03-06","dur":"5d","output":"Clean high-level portfolio spend overview"},{"num":"1.3","task":"Define approach by spend bucket; continued partner discussions; confirm universal vendor spend cube template","status":"Complete","owner":"RA","start":"2026-03-09","end":"2026-03-13","dur":"5d","output":"Refined plan of attack + universal template"},{"num":"1u","task":"RA+SL Phase 2 Go/No-Go decision · Mar 13, 2026","milestone":true}]},{"title":"Securing Sunstone Alignment & Engaging Portfolio","status":"Complete","dates":"Mar 16 – Apr 24, 2026 · 6 Wks","tasks":[{"num":"2.1","task":"Build tight decision deck for FLT (rationale, pilot cohort, partner fee/model, governance, expected savings range)","status":"Complete","owner":"RA","start":"2026-03-16","end":"2026-03-27","dur":"12d","output":"Decision deck for partners"},{"num":"2.2","task":"POG presentation to partners","status":"Complete","owner":"SL","start":"2026-03-30","end":"2026-03-30","dur":"1d","output":""},{"num":"2.2u","task":"Partner Go/No-Go sign-off · Mar 30, 2026 · Explicit decision + approved next-step timeline","milestone":true},{"num":"2.3","task":"Iterate presentation as needed","status":"Complete","owner":"RA","start":"2026-03-30","end":"2026-04-03","dur":"5d","output":""},{"num":"2.4","task":"POG presentation to IC","status":"Complete","owner":"RA","start":"2026-03-30","end":"2026-04-03","dur":"5d","output":""},{"num":"2.5","task":"CFO outreach with presentation; distribute vendor spend template w/ 10-day turnaround ask","status":"Complete","owner":"RA","start":"2026-04-06","end":"2026-04-06","dur":"1d","output":"CFO alignment + confirmed pilot candidates"},{"num":"2.6","task":"Ongoing FinOps assistance for PortCos re: the data ask","status":"Complete","owner":"RA","start":"2026-04-06","end":"2026-04-17","dur":"12d","output":""}]},{"title":"Identifying Cost Opportunities & Selecting Partner Strategy","status":"Complete","dates":"Apr 27 – May 29, 2026 · 4 Wks","tasks":[{"num":"3.1","task":"Receive data from CFOs; distribute to partners (2) with tight turnaround for bounded proposals","status":"Complete","owner":"RA","start":"2026-04-27","end":"2026-05-01","dur":"5d","output":""},{"num":"3.2","task":"Receive, review and score/summarize proposals","status":"Complete","owner":"RA","start":"2026-05-04","end":"2026-05-08","dur":"5d","output":"Bounded partner proposals + pilot plan"},{"num":"3.3","task":"Finalize partner strategy (who and how)","status":"Complete","owner":"RA","start":"2026-05-11","end":"2026-05-15","dur":"5d","output":""},{"num":"3.4","task":"Create portfolio-specific and portfolio-wide cost-out tracker","status":"Complete","owner":"RA/Partner","start":"2026-05-18","end":"2026-05-22","dur":"5d","output":""},{"num":"3.5","task":"Finalize plan with partner, modify agreement as needed, and sign","status":"Complete","owner":"RA","start":"2026-05-25","end":"2026-05-29","dur":"5d","output":""},{"num":"3.5u","task":"Partner strategy terms and execution plans finalized · May 29, 2026","milestone":true}]},{"title":"Negotiate and Implement Initial Cost Savings","status":"In Progress","dates":"Jun 1 – Oct 22, 2026 · 5 Months","tasks":[{"num":"4.1","task":"Kickoff alignment calls (Sunstone + Partner + CFOs/POCs)","status":"In Progress","owner":"RA/Partner","start":"2026-06-01","end":"2026-06-12","dur":"2 wks","output":"Vendor scope confirmed + weekly cadence set"},{"num":"4.2","task":"Targeted data follow-ups + QA","status":"In Progress","owner":"RA/Partner","start":"2026-06-15","end":"2026-06-18","dur":"4d","output":""},{"num":"4.2u","task":"Negotiation plans, process and inputs complete; execution & tracking begins · Jun 18","milestone":true},{"num":"4.3","task":"Execute negotiation strategies (Partner-led; PortCo-approved)","status":"In Progress","owner":"RA/Partner","start":"2026-06-21","end":"2026-09-17","dur":"~3 mos","output":""},{"num":"4.4","task":"Implement concessions + confirm realization (billing/seats/terms)","status":"In Progress","owner":"RA/Partner","start":"2026-06-21","end":"2026-09-17","dur":"~3 mos","output":"Signed amendments + realized savings log"},{"num":"4.5","task":"Manage & track savings (weekly cadence + Finance validation)","status":"Not Started","owner":"RA/Partner","start":"2026-09-20","end":"2026-10-08","dur":"3 wks","output":""},{"num":"4.6","task":"Pilot closeout readout + scale decision package (AGM/IC)","status":"Not Started","owner":"RA/Partner","start":"2026-06-21","end":"","dur":"Ongoing","output":"AGM/IC deck + validated savings + scale plan"},{"num":"4.6u","task":"Pilot readout & scale decision (AGM/IC) · Oct 22, 2026","milestone":true}]}]},{"id":"prime","label":"Prime Program","title":"Sunstone Prime Program Work Plan","logKey":"prime","lastUpd":"","meta":[["PM","Ryan Andre"],["Start","Mar 16, 2026"],["Duration","~13 Weeks"]],"phases":[{"title":"Preferred Vendor Inventory & Current State Baseline","status":"Complete","dates":"Mar 16 – Apr 10, 2026 · 4 Weeks","tasks":[{"num":"1.1","task":"Compile master list of all current vendors with existing preferred pricing agreements","status":"Complete","owner":"RA","start":"2026-03-16","end":"2026-03-20","dur":"5d","output":"Vendor inventory spreadsheet with contract terms, pricing, expiry"},{"num":"1.2","task":"Categorize vendors by type (SaaS vs. Services) and functional area","status":"Complete","owner":"RA","start":"2026-03-23","end":"2026-03-27","dur":"5d","output":"Categorized vendor matrix aligned to one-pager structure"},{"num":"1.3","task":"Gather and centralize all existing pricing agreements into SharePoint","status":"Complete","owner":"RA","start":"2026-03-30","end":"2026-04-03","dur":"5d","output":"Centralized document repository with all current agreements"},{"num":"1.4","task":"Document current discount levels (% off list, volume tiers, bundled pricing) and key contract terms","status":"Complete","owner":"RA","start":"2026-04-06","end":"2026-04-10","dur":"5d","output":"Pricing detail log: discount %, effective dates, renewal terms"},{"num":"1u","task":"Current state vendor inventory and pricing baseline complete — One Slide + SharePoint docs · Apr 10, 2026","milestone":true}]},{"title":"Preferred Vendor Gap Analysis & One-Pager Content Design","status":"In Progress","dates":"Apr 13 – May 8, 2026 · 3 Weeks","tasks":[{"num":"2.1","task":"Define desired end-state vendor coverage: identify target vendors where Sunstone should have preferred pricing but doesn't","status":"In Progress","owner":"RA","start":"2026-04-13","end":"2026-04-17","dur":"5d","output":"Gap analysis: target vendor wish list with rationale + priority ranking"},{"num":"2.2","task":"Gather select CFO feedback (2–3) on draft desired end-state to gauge PortCo demand","status":"On Hold","owner":"RA","start":"2026-04-20","end":"2026-04-24","dur":"5d","output":"Future state vendor list refined with PortCo input"},{"num":"2.2u","task":"Future state preferred vendor inventory complete · Apr 24, 2026","milestone":true},{"num":"2.3","task":"Design one-pager content and layout: fields, categories, discount %, contact, renewal date","status":"Complete","owner":"RA","start":"2026-04-27","end":"2026-05-01","dur":"5d","output":"Draft one-pager template with agreed-upon fields and layout"},{"num":"2.4","task":"Align with Sean on categorization framework and prioritization criteria","status":"Complete","owner":"RA","start":"2026-04-27","end":"2026-05-01","dur":"5d","output":"Approved taxonomy + content decisions documented"},{"num":"2u","task":"Gap analysis complete; one-pager template and content framework approved · May 8, 2026","milestone":true}]},{"title":"Preferred Vendor Outreach, Negotiation & Final One-Pager Delivery","status":"Not Started","dates":"May 11 – Jun 16, 2026 · 4 Weeks","tasks":[{"num":"3.1","task":"Initiate outreach to priority gap vendors (intro calls, term sheets)","status":"Not Started","owner":"RA","start":"2026-05-11","end":"2026-05-15","dur":"5d","output":"Outreach tracker with status, contact, and next steps per vendor"},{"num":"3.2","task":"Negotiate and finalize new preferred pricing terms; execute agreements where possible","status":"Not Started","owner":"RA","start":"2026-05-18","end":"2026-05-22","dur":"5d","output":"Signed or near-final preferred pricing agreements for new vendors"},{"num":"3.3","task":"Populate final one-pager with all confirmed preferred vendors, pricing details, and categories","status":"Not Started","owner":"RA","start":"2026-05-25","end":"2026-05-29","dur":"5d","output":"Draft final one-pager: complete, formatted, and ready for review"},{"num":"3.4","task":"POG presentation to partners; iterate as needed","status":"Not Started","owner":"RA/SL","start":"2026-06-01","end":"2026-06-05","dur":"5d","output":"Final approved one-pager distributed to portfolio"},{"num":"3.4u","task":"Partner sign-off · Jun 5, 2026","milestone":true},{"num":"3.5","task":"Distribute one-pager to portfolio companies; establish ongoing update and vendor-addition process","status":"Not Started","owner":"RA","start":"2026-06-05","end":"2026-06-09","dur":"5d","output":"Distribution confirmed + maintenance cadence defined"},{"num":"3.6","task":"Incorporate into POG/FinOps capability slides","status":"Not Started","owner":"RA","start":"2026-06-05","end":"2026-06-09","dur":"5d","output":""},{"num":"3u","task":"Sunstone Prime Program one-pager finalized, distributed to portfolio, and included in POG capability slides · Jun 16, 2026","milestone":true}]}]},{"id":"budget","label":"2027 Budget","title":"2027 Budget Process Work Plan","logKey":"budget","lastUpd":"","meta":[["PM","Ryan Andre"],["Target Start","Sep 2026"],["Category","Performance Monitoring"],["Priority","A"]],"banner":"⚠️ \u003cstrong>Work in Progress\u003c/strong> — Placeholder built to match prior-year budget process. Will be finalized as we approach the Sep–Nov 2026 cycle.","phases":[{"title":"Pre-Budget Preparation & Template Design","status":"Not Started","dates":"Sep 2026 · ~3 Weeks","tasks":[{"num":"1.1","task":"Review prior-year budget process; incorporate lessons learned from 2026 cycle","status":"Not Started","owner":"RA","start":"2026-09-07","end":"2026-09-11","dur":"5d","output":"Process improvement notes + updated timeline"},{"num":"1.2","task":"Build/refresh standardized 2027 budget template (P&L, headcount, capex) aligned with portfolio reporting standards","status":"Not Started","owner":"RA","start":"2026-09-14","end":"2026-09-18","dur":"5d","output":"2027 Budget Template v1 + guidance doc for CFOs"},{"num":"1.3","task":"Align with partners on key assumptions, growth targets, and strategic priorities to inform budget guidance","status":"Not Started","owner":"RA/SL","start":"2026-09-21","end":"2026-09-25","dur":"5d","output":"Partner-approved budget guidance letter for CFOs"},{"num":"1u","task":"Template and guidance approved; ready for CFO distribution","milestone":true}]},{"title":"Portfolio Company Budget Submissions","status":"Not Started","dates":"Oct 2026 · ~4 Weeks","tasks":[{"num":"2.1","task":"Distribute templates + guidance to all PortCo CFOs; kick off formal budget process","status":"Not Started","owner":"RA","start":"2026-10-05","end":"2026-10-07","dur":"3d","output":"Templates distributed + acknowledgement received from all CFOs"},{"num":"2.2","task":"Hold budget kickoff calls with each PortCo CFO; answer Q&A; set internal deadlines","status":"Not Started","owner":"RA","start":"2026-10-05","end":"2026-10-09","dur":"1 wk","output":"Meeting notes + per-PortCo submission deadlines confirmed"},{"num":"2.3","task":"Track submissions; follow up with outstanding CFOs","status":"Not Started","owner":"RA","start":"2026-10-12","end":"2026-10-23","dur":"2 wks","output":"Submission tracker (all PortCos)"},{"num":"2.4","task":"QA all received budgets: format compliance, key ratio checks, assumptions review","status":"Not Started","owner":"RA","start":"2026-10-19","end":"2026-10-30","dur":"2 wks","output":"QA sign-off checklist per PortCo"},{"num":"2u","task":"All PortCo budgets received and QA'd","milestone":true}]},{"title":"Portfolio Roll-Up, Review & Partner Approval","status":"Not Started","dates":"Nov 2026 · ~3 Weeks","tasks":[{"num":"3.1","task":"Consolidate all PortCo budgets into portfolio roll-up summary (revenue, EBITDA, headcount, capex)","status":"Not Started","owner":"RA","start":"2026-11-02","end":"2026-11-06","dur":"5d","output":"Portfolio 2027 Budget Roll-Up (consolidated view)"},{"num":"3.2","task":"Flag outliers, concerns, and items requiring partner discussion","status":"Not Started","owner":"RA","start":"2026-11-02","end":"2026-11-06","dur":"5d","output":"Exceptions memo for partners"},{"num":"3.3","task":"Partner budget review meetings; challenge sessions as needed","status":"Not Started","owner":"RA/SL","start":"2026-11-09","end":"2026-11-13","dur":"1 wk","output":"Partner meeting notes + approved/revised budgets"},{"num":"3.4","task":"Finalize and distribute approved 2027 budgets; load into portfolio reporting infrastructure","status":"Not Started","owner":"RA","start":"2026-11-16","end":"2026-11-20","dur":"5d","output":"2027 approved budgets filed in SharePoint + loaded into reporting system"},{"num":"3u","task":"2027 Portfolio Budget approved and loaded — full-year planning baseline established for all portfolio companies","milestone":true}]}]}],"portfolioPrograms":[{"id":"cost-out","num":1,"name":"Cost Optimization","cat":"Cost Optimization & M&A Integration","co":"Portfolio-Wide","pri":"A","status":"In Progress","drivers":"Margin Expansion, Visibility","alloc":[0,0.05,0.3,0.4,0.5,0.5,0.5,0.3,0.1,0.1,0.4,0.4],"tab":"cost-out"},{"id":"prime","num":2,"name":"Sunstone Prime Program (Preferred Vendors)","cat":"Cost Optimization & M&A Integration","co":"Portfolio-Wide","pri":"A","status":"On Hold","drivers":"Margin Expansion, Reduced Deal Team Time","alloc":[0,0,0.1,0.15,0.1,0.1,0.1,0.05,0.05,0,0.05,0.05],"tab":"prime"},{"id":"budget","num":3,"name":"2027 Budget Process","cat":"Performance Monitoring","co":"Portfolio-Wide","pri":"A","status":"In Progress","drivers":"Visibility, Risk Management, Exit Readiness","alloc":[0,0,0,0,0,0,0,0.2,0.1,0.1,0.1,0.1],"tab":"budget"}],"otherRows":[{"section":"PORTCO ENGAGEMENTS"},{"id":"rcfo","num":4,"name":"Interim CFO","cat":"Fractional Leadership","co":"Vcheck","pri":"A","status":"In Progress","alloc":[0,0,0,0,0,0,0,0,0.7,0.7,0,0]},{"id":"rcfo2","num":5,"name":"Interim CFO","cat":"Fractional Leadership","co":"TelliHealth","pri":"A","status":"In Progress","alloc":[0,0,0,0,0,0,0,0,0,0.1,0.2,0]},{"id":"r5","num":6,"name":"NetSuite Implementation","cat":"Finance Modernization","co":"TelliHealth","pri":"A","status":"Complete","alloc":[0.4,0.3,0.1,0.05,0.05,0.05,0.05,0,0,0,0,0]},{"id":"r6","num":7,"name":"Back Office Staffing (Controller)","cat":"Post-Close Onboarding","co":"TelliHealth","pri":"C","status":"Complete","alloc":[0,0.1,0.1,0.1,0.05,0,0,0,0,0,0,0]},{"id":"r7","num":8,"name":"Monthly Reporting Standup","cat":"Post-Close Onboarding","co":"Clearwater","pri":"A","status":"Complete","alloc":[0.05,0.05,0.05,0,0,0,0,0,0,0,0,0]},{"id":"r8","num":9,"name":"Post-Close Onboarding: Peloton","cat":"Post-Close Onboarding","co":"Peloton","pri":"A","status":"Complete","alloc":[0,0,0,0,0,0.1,0.2,0.2,0,0,0,0]},{"id":"r9","num":10,"name":"Post-Close Onboarding: Placeholder","cat":"Post-Close Onboarding","co":"TBD","pri":"A","status":"Placeholder","alloc":[0,0,0,0,0,0,0,0,0,0,0.2,0.2]},{"section":"RECURRING INTERNAL WORK"},{"id":"r10","num":11,"name":"Portfolio Data Ingestion & Benchmarking","cat":"Sunstone Portfolio Reporting","co":"Internal","pri":"B","status":"In Progress","alloc":[0.15,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1]},{"id":"r11","num":12,"name":"Ad-Hoc Benchmarking & Analysis","cat":"Sunstone Portfolio Reporting","co":"Internal","pri":"A","status":"Placeholder","alloc":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05]},{"section":"OTHER"},{"id":"r12","num":13,"name":"POG / FinOps Collateral & Capability Slides","cat":"Other Internal","co":"Internal","pri":"B","status":"On Hold","alloc":[0.2,0.2,0.15,0.1,0,0,0,0,0,0,0,0]}],"logs":{"dash":[],"fy":[],"cost":[],"prime":[],"budget":[]}},"2027":{"plans":[{"id":"one-number","label":"One Portfolio Number","title":"One Portfolio Number Work Plan","logKey":"one-number","lastUpd":"","meta":[["PM","Ryan Andre"],["Start","Jan 4, 2027"],["End","Dec 17, 2027"],["Duration","~12 months"]],"banner":"⚠️ \u003cstrong>Draft\u003c/strong> — Built from the 2027 goals working doc. Finalize dates, owners and scope after 2027 planning with Sean.","phases":[{"title":"Map Pipelines & Agree Definitions","status":"Not Started","dates":"Jan 4 – Mar 26, 2027 · 12 Wks","tasks":[{"num":"1.1","task":"Inventory deal-team Claude dashboards and both fund Portfolio Update decks: sources, metrics, owners","status":"Not Started","owner":"RA","start":"2027-01-04","end":"2027-01-22","dur":"19d","output":"Pipeline map: sources, metrics, owners"},{"num":"1.2","task":"Baseline associate hours per month spent preparing internal updates","status":"Not Started","owner":"RA/SL","start":"2027-01-11","end":"2027-01-29","dur":"19d","output":"Hours baseline"},{"num":"1.3","task":"Reconcile one month line by line: FinOps master vs Fund I & III and Fund II decks","status":"Not Started","owner":"RA","start":"2027-02-01","end":"2027-02-19","dur":"19d","output":"Differences log with root causes"},{"num":"1.4","task":"Draft data dictionary, restatement rule and close calendar; review with two VPs","status":"Not Started","owner":"RA","start":"2027-02-22","end":"2027-03-19","dur":"26d","output":"Data dictionary v1 + restatement rule"},{"num":"1u","task":"Definitions, restatement rule and close calendar agreed with deal-team VPs · Mar 26, 2027","milestone":true}]},{"title":"Pilot One Fund Deck on Certified Data","status":"Not Started","dates":"Apr 5 – Jun 25, 2027 · 12 Wks","tasks":[{"num":"2.1","task":"Publish certified monthly data set on the close calendar (SP Tab due BD10, certified BD15)","status":"Not Started","owner":"RA","start":"2027-04-05","end":"2027-04-30","dur":"26d","output":"Certified data set + close calendar live"},{"num":"2.2","task":"Pilot: one fund deck pulls from certified data for two month-end cycles","status":"Not Started","owner":"RA/SL","start":"2027-05-03","end":"2027-06-18","dur":"47d","output":"Pilot deck built from certified data"},{"num":"2.3","task":"Track differences and associate hours saved; adjust definitions","status":"Not Started","owner":"RA","start":"2027-05-03","end":"2027-06-25","dur":"54d","output":"Pilot scorecard: differences, hours saved"},{"num":"2u","task":"Pilot readout to partners: differences and hours saved · Jun 25, 2027","milestone":true}]},{"title":"Scale & Decide Build vs Buy","status":"Not Started","dates":"Jul 6 – Dec 17, 2027 · ~5 Months","tasks":[{"num":"3.1","task":"Extend to the second fund deck and the deal-team Claude dashboards","status":"Not Started","owner":"RA","start":"2027-07-06","end":"2027-09-30","dur":"87d","output":"Both fund decks on certified data"},{"num":"3.2","task":"Evaluate portfolio monitoring platforms against the current build","status":"Not Started","owner":"RA","start":"2027-10-04","end":"2027-10-29","dur":"26d","output":"Build vs buy comparison"},{"num":"3.3","task":"Build vs buy recommendation to partners","status":"Not Started","owner":"RA/SL","start":"2027-11-01","end":"2027-11-19","dur":"19d","output":"Partner decision memo"},{"num":"3u","task":"Build vs buy decided; zero unexplained differences for three straight months · Dec 17, 2027","milestone":true}]}]},{"id":"workforce","label":"Workforce","title":"Workforce Cost & Productivity Work Plan","logKey":"workforce","lastUpd":"","meta":[["PM","Ryan Andre"],["Start","Jan 4, 2027"],["End","Dec 17, 2027"],["Duration","~12 months"]],"banner":"⚠️ \u003cstrong>Draft\u003c/strong> — Built from the 2027 goals working doc. Finalize dates, owners and scope after 2027 planning with Sean.","phases":[{"title":"Design Census Standard & Governance","status":"Not Started","dates":"Jan 4 – Mar 26, 2027 · 12 Wks","tasks":[{"num":"1.1","task":"Census Tab template and standard function taxonomy","status":"Not Started","owner":"RA","start":"2027-01-04","end":"2027-01-29","dur":"26d","output":"Census Tab v1 + taxonomy"},{"num":"1.2","task":"Privacy, access and anonymization rules with Head of Talent and counsel","status":"Not Started","owner":"RA/SL","start":"2027-01-18","end":"2027-02-19","dur":"33d","output":"Approved data-handling rules"},{"num":"1.3","task":"Agree FinOps vs Talent lanes (compensation benchmarking sits with Talent)","status":"Not Started","owner":"RA/SL","start":"2027-02-01","end":"2027-02-12","dur":"12d","output":"Lane agreement"},{"num":"1.4","task":"Select pilot PortCos (Vcheck + two volunteers) with deal teams","status":"Not Started","owner":"RA","start":"2027-02-22","end":"2027-03-19","dur":"26d","output":"Pilot cohort confirmed"},{"num":"1u","task":"Census template and data rules approved; pilot cohort set · Mar 26, 2027","milestone":true}]},{"title":"Pilot Census & First Diagnostics","status":"Not Started","dates":"Apr 5 – Jun 25, 2027 · 12 Wks","tasks":[{"num":"2.1","task":"Collect census from pilot PortCos (HRIS export)","status":"Not Started","owner":"PortCo CFO","start":"2027-04-05","end":"2027-04-23","dur":"19d","output":"Pilot census files"},{"num":"2.2","task":"Build benchmark set: internal by business model + external sources","status":"Not Started","owner":"RA","start":"2027-04-12","end":"2027-05-14","dur":"33d","output":"Benchmark library v1"},{"num":"2.3","task":"One-page org diagnostic per pilot PortCo","status":"Not Started","owner":"RA","start":"2027-05-17","end":"2027-06-11","dur":"26d","output":"Three org diagnostics"},{"num":"2.4","task":"Review with deal teams and management; agree actions for the VCP","status":"Not Started","owner":"RA/Partner","start":"2027-06-14","end":"2027-06-25","dur":"12d","output":"Agreed actions + $ impact"},{"num":"2u","task":"First diagnostics delivered; actions agreed · Jun 25, 2027","milestone":true}]},{"title":"Scale & Embed","status":"Not Started","dates":"Jul 6 – Dec 17, 2027 · ~5 Months","tasks":[{"num":"3.1","task":"Quarterly census cadence across control PortCos","status":"Not Started","owner":"RA","start":"2027-07-06","end":"2027-09-30","dur":"87d","output":"Q3 census from all control PortCos"},{"num":"3.2","task":"Add census and org diagnostic to post-close onboarding","status":"Not Started","owner":"RA","start":"2027-08-02","end":"2027-08-27","dur":"26d","output":"Onboarding checklist updated"},{"num":"3.3","task":"Evaluate a direct HRIS feed (Finch, Merge) with Leo and Brian","status":"Not Started","owner":"RA","start":"2027-09-06","end":"2027-10-15","dur":"40d","output":"Feed recommendation"},{"num":"3.4","task":"2028 budgets built on census headcount","status":"Not Started","owner":"RA","start":"2027-10-04","end":"2027-12-10","dur":"68d","output":"Budget headcount tied to census"},{"num":"3u","task":"Quarterly census live at all control PortCos · Dec 17, 2027","milestone":true}]}]},{"id":"ai-finance","label":"AI-Enabled Finance","title":"AI-Enabled Finance Work Plan","logKey":"ai-finance","lastUpd":"","meta":[["PM","Ryan Andre"],["Start","Jan 4, 2027"],["End","Dec 17, 2027"],["Duration","~12 months"]],"banner":"⚠️ \u003cstrong>Draft\u003c/strong> — Built from the 2027 goals working doc. Finalize dates, owners and scope after 2027 planning with Sean.","phases":[{"title":"Finance Baseline & Play Menu","status":"Not Started","dates":"Jan 4 – Mar 26, 2027 · 12 Wks","tasks":[{"num":"1.1","task":"Finance baseline per control PortCo: days to close, finance cost % of revenue, DSO, AP volume, board-pack days","status":"Not Started","owner":"RA","start":"2027-01-04","end":"2027-02-12","dur":"40d","output":"Finance baseline scorecard"},{"num":"1.2","task":"Agree lanes with Leo, Brian and the CPO (FinOps owns finance use cases)","status":"Not Started","owner":"RA/SL","start":"2027-01-11","end":"2027-01-22","dur":"12d","output":"Lane agreement"},{"num":"1.3","task":"Define play menu: close, collections and cash application, procure-to-pay, reporting pack","status":"Not Started","owner":"RA","start":"2027-02-01","end":"2027-02-26","dur":"26d","output":"Play menu with target metrics"},{"num":"1.4","task":"Pick two lighthouse PortCos with their CFOs","status":"Not Started","owner":"RA","start":"2027-03-01","end":"2027-03-19","dur":"19d","output":"Lighthouse PortCos confirmed"},{"num":"1u","task":"Baseline set; lighthouse PortCos confirmed · Mar 26, 2027","milestone":true}]},{"title":"Lighthouse Deployments","status":"Not Started","dates":"Apr 5 – Jun 25, 2027 · 12 Wks","tasks":[{"num":"2.1","task":"Deploy first play at lighthouse PortCo #1","status":"Not Started","owner":"PortCo CFO","start":"2027-04-05","end":"2027-06-11","dur":"68d","output":"Before-and-after metrics"},{"num":"2.2","task":"Deploy first play at lighthouse PortCo #2","status":"Not Started","owner":"PortCo CFO","start":"2027-04-19","end":"2027-06-18","dur":"61d","output":"Before-and-after metrics"},{"num":"2.3","task":"Add finance-automation vendors to Sunstone Prime","status":"Not Started","owner":"RA","start":"2027-05-03","end":"2027-06-11","dur":"40d","output":"Pre-negotiated pricing"},{"num":"2u","task":"Two plays in production with measured gains · Jun 25, 2027","milestone":true}]},{"title":"Scale Across the Portfolio","status":"Not Started","dates":"Jul 6 – Dec 17, 2027 · ~5 Months","tasks":[{"num":"3.1","task":"Quarterly CFO forum: lighthouse results and demos","status":"Not Started","owner":"RA","start":"2027-07-12","end":"2027-07-30","dur":"19d","output":"CFO forum #1"},{"num":"3.2","task":"Shared skills library (monthly master, 13-week cash, variance commentary)","status":"Not Started","owner":"RA","start":"2027-08-02","end":"2027-09-24","dur":"54d","output":"Skills library v1"},{"num":"3.3","task":"Roll out at least one play at every control PortCo","status":"Not Started","owner":"RA/Partner","start":"2027-09-06","end":"2027-12-10","dur":"96d","output":"Play in production per PortCo"},{"num":"3u","task":"Every control PortCo with ≥1 AI play in production · Dec 17, 2027","milestone":true}]}]}],"portfolioPrograms":[{"id":"one-number","num":1,"name":"One Portfolio Number","cat":"Sunstone Portfolio Reporting","co":"Portfolio-Wide","pri":"A","status":"Not Started","drivers":"Internal Productivity, Data Trust","alloc":[0.15,0.15,0.15,0.1,0.1,0.1,0.05,0.05,0.05,0.05,0.05,0.05],"tab":"one-number"},{"id":"workforce","num":2,"name":"Workforce Cost & Productivity","cat":"Cost Optimization & M&A Integration","co":"Portfolio-Wide","pri":"A","status":"Not Started","drivers":"Margin Expansion, PortCo Productivity","alloc":[0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15],"tab":"workforce"},{"id":"ai-finance","num":3,"name":"AI-Enabled Finance","cat":"Finance Modernization","co":"Portfolio-Wide","pri":"A","status":"Not Started","drivers":"PortCo Productivity, Exit Readiness","alloc":[0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.1,0.1,0.1],"tab":"ai-finance"},{"id":"cost-out-y2","num":4,"name":"Cost Optimization (Year 2)","cat":"Cost Optimization & M&A Integration","co":"Portfolio-Wide","pri":"A","status":"Not Started","drivers":"Margin Expansion, 2028 Self-Funding","alloc":[0.15,0.15,0.15,0.1,0.1,0.1,0.1,0.1,0.1,0.15,0.2,0.2],"tab":""},{"id":"vcp","num":5,"name":"VCP Value Tracking","cat":"Value Creation (VCP)","co":"Portfolio-Wide","pri":"B","status":"Placeholder","drivers":"Pending decision with Sean","alloc":[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1],"tab":""},{"id":"budget-28","num":6,"name":"2028 Budget Process","cat":"Performance Monitoring","co":"Portfolio-Wide","pri":"A","status":"Not Started","drivers":"Visibility, Census & AI Rows","alloc":[0,0,0,0,0,0,0,0.05,0.1,0.1,0.05,0.05],"tab":""}],"otherRows":[{"section":"PORTCO ENGAGEMENTS"},{"id":"p27-1","num":7,"name":"Practitioner Reserve (Interim CFO, Onboarding)","cat":"Fractional Leadership","co":"TBD","pri":"A","status":"Placeholder","alloc":[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1]},{"section":"RECURRING INTERNAL WORK"},{"id":"p27-2","num":8,"name":"Portfolio Data Ingestion & Benchmarking","cat":"Sunstone Portfolio Reporting","co":"Internal","pri":"B","status":"Not Started","alloc":[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1]},{"id":"p27-3","num":9,"name":"Ad-Hoc Benchmarking & Analysis","cat":"Sunstone Portfolio Reporting","co":"Internal","pri":"A","status":"Placeholder","alloc":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05]},{"section":"OTHER"},{"id":"p27-4","num":10,"name":"AI Spend & Value Scorecard","cat":"Performance Monitoring","co":"Portfolio-Wide","pri":"B","status":"Not Started","alloc":[0,0,0,0.05,0.05,0.05,0.03,0.03,0.03,0.03,0.03,0.03]},{"id":"p27-5","num":11,"name":"Exit-Ready Finance Checklist","cat":"Performance Monitoring","co":"Vcheck + TBD","pri":"C","status":"Not Started","alloc":[0,0,0,0,0,0,0.05,0.05,0.05,0,0,0]},{"id":"p27-6","num":12,"name":"POG Internal (KPIs, Engagement Model, Collateral)","cat":"Other Internal","co":"Internal","pri":"B","status":"Not Started","alloc":[0.1,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05]}],"logs":{"dash":[],"fy":[],"one-number":[],"workforce":[],"ai-finance":[]}}}/*YEARS-DATA-END*/;
 
-// ═══════════════════════════════════════════════════════════════
-// DATA — Other rows (editable via Full Year)
-// ═══════════════════════════════════════════════════════════════
-let otherRows = [{section:"PORTCO ENGAGEMENTS"},{id:"rcfo",num:4,name:"Interim CFO",cat:"Fractional Leadership",co:"Vcheck",pri:"A",status:"In Progress",alloc:[0,0,0,0,0,0,0,0,0.7,0.7,0,0]},{id:"rcfo2",num:5,name:"Interim CFO",cat:"Fractional Leadership",co:"TelliHealth",pri:"A",status:"In Progress",alloc:[0,0,0,0,0,0,0,0,0,0.1,0.2,0]},{id:"r5",num:6,name:"NetSuite Implementation",cat:"Finance Modernization",co:"TelliHealth",pri:"A",status:"Complete",alloc:[0.4,0.3,0.1,0.05,0.05,0.05,0.05,0,0,0,0,0]},{id:"r6",num:7,name:"Back Office Staffing (Controller)",cat:"Post-Close Onboarding",co:"TelliHealth",pri:"C",status:"Complete",alloc:[0,0.1,0.1,0.1,0.05,0,0,0,0,0,0,0]},{id:"r7",num:8,name:"Monthly Reporting Standup",cat:"Post-Close Onboarding",co:"Clearwater",pri:"A",status:"Complete",alloc:[0.05,0.05,0.05,0,0,0,0,0,0,0,0,0]},{id:"r8",num:9,name:"Post-Close Onboarding: Peloton",cat:"Post-Close Onboarding",co:"Peloton",pri:"A",status:"Complete",alloc:[0,0,0,0,0,0.1,0.2,0.2,0,0,0,0]},{id:"r9",num:10,name:"Post-Close Onboarding: Placeholder",cat:"Post-Close Onboarding",co:"TBD",pri:"A",status:"Placeholder",alloc:[0,0,0,0,0,0,0,0,0,0,0.2,0.2]},{section:"RECURRING INTERNAL WORK"},{id:"r10",num:11,name:"Portfolio Data Ingestion & Benchmarking",cat:"Sunstone Portfolio Reporting",co:"Internal",pri:"B",status:"In Progress",alloc:[0.15,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1]},{id:"r11",num:12,name:"Ad-Hoc Benchmarking & Analysis",cat:"Sunstone Portfolio Reporting",co:"Internal",pri:"A",status:"Placeholder",alloc:[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05]},{section:"OTHER"},{id:"r12",num:13,name:"POG / FinOps Collateral & Capability Slides",cat:"Other Internal",co:"Internal",pri:"B",status:"On Hold",alloc:[0.2,0.2,0.15,0.1,0,0,0,0,0,0,0,0]}];
+// Active year (pointers into YEARS, so edits land in the right year)
+const YEAR_KEY = 'sunstone-tracker-year';
+let YEAR, D, portfolioPrograms, otherRows, logs;
+let currentTab = 'dashboard';
 
-let logs = {dash:[],fy:[],cost:[],prime:[],ai:[],budget:[]};
+function initialYear(){
+  let y = null;
+  try { y = localStorage.getItem(YEAR_KEY); } catch(e){}
+  if(y && YEARS[y]) return y;
+  const cy = String(new Date().getFullYear());
+  const ys = Object.keys(YEARS);
+  return YEARS[cy] ? cy : ys[ys.length-1];
+}
+
+function setYear(y){
+  YEAR = String(y);
+  D = YEARS[YEAR];
+  portfolioPrograms = D.portfolioPrograms;
+  otherRows = D.otherRows;
+  logs = D.logs;
+  try { localStorage.setItem(YEAR_KEY, YEAR); } catch(e){}
+  renderYearChrome();
+  renderPlans();
+  const keep = (currentTab==='full-year') ? 'full-year' : 'dashboard';
+  showTab(keep);
+}
+
+// The month the dashboard focuses on: today's month in the current year,
+// January for a future year, December for a past one.
+function focusMonth(){
+  const now = new Date(), cy = now.getFullYear(), y = Number(YEAR);
+  return y===cy ? now.getMonth() : (y>cy ? 0 : 11);
+}
+
+function setText(id, txt){ const el=document.getElementById(id); if(el) el.textContent=txt; }
+
+function renderYearChrome(){
+  document.title = `Sunstone Partners — ${YEAR} Initiative Tracker`;
+  const sel = document.getElementById('year-sel');
+  if(sel) sel.innerHTML = Object.keys(YEARS).map(y=>`<option value="${y}"${y===YEAR?' selected':''}>${y}</option>`).join('');
+  const tabs = [['dashboard','Dashboard'], ...D.plans.map(p=>[p.id,p.label]), ['full-year','Full Year']];
+  const hd = document.getElementById('hd-tabs');
+  if(hd) hd.innerHTML = tabs.map(([id,l])=>`<button class="tb" data-tab="${id}" onclick="showTab('${id}')">${l}</button>`).join('');
+  setText('fy-title', `${YEAR} Full Year Work Plan`);
+  setText('init-title', `${YEAR} Initiatives`);
+  setText('donut-fy-label', `Full Year ${YEAR}`);
+  renderLog('dash'); renderLog('fy');
+}
 
 // ═══════════════════════════════════════════════════════════════
 // HELPERS
@@ -550,25 +528,25 @@ function mcEditCell(rowId, idx, v){
   </div></td>`;
 }
 
+function findRow(rowId){ return portfolioPrograms.find(p=>p.id===rowId) || otherRows.find(r=>r.id===rowId); }
+
 function updateAlloc(rowId, idx, val){
   const v = Math.min(Math.max(parseFloat(val)||0,0),100)/100;
-  // find in portfolio or other
-  let row = portfolioPrograms.find(p=>p.id===rowId) || otherRows.find(r=>r.id===rowId);
+  const row = findRow(rowId);
   if(row){ row.alloc[idx]=v; }
-  // update bar color
   const lv = gLevel(v);
   const bar = document.getElementById(`mcbar-${rowId}-${idx}`);
   const inp = document.getElementById(`mci-${rowId}-${idx}`);
   if(bar){ bar.className=`mc-bar g-${lv}`; }
   if(inp){ inp.className=`mc-input lc-${lv}`; inp.style.color=lv>=3?'#B33A00':lv>=1?'#C8400A':'var(--ink3)'; }
-  // refresh avg
   updateFYAvg(rowId);
+  renderFYTotals();
   renderDashboard();
   showSaved();
 }
 
 function updateFYAvg(rowId){
-  const row = portfolioPrograms.find(p=>p.id===rowId) || otherRows.find(r=>r.id===rowId);
+  const row = findRow(rowId);
   if(!row||row.section) return;
   const avg = row.alloc.reduce((a,b)=>a+b,0)/12;
   const el = document.getElementById(`fy-avg-${rowId}`);
@@ -580,24 +558,21 @@ function statusBadge(s){
   return `<span class="badge ${map[s]||'b-ns'}">${s||'Not Started'}</span>`;
 }
 
-function priBadge(p){
-  return `<span style="font-size:11px;">${p||'C'}</span>`;
-}
+function priBadge(p){ return `<span style="font-size:11px;">${p||'C'}</span>`; }
 
 function styleStatusSel(sel){
-  sel.className = 'st-sel';
-  const v = sel.value;
-  if(v==='In Progress') sel.classList.add('s-ip');
-  else if(v==='On Hold') sel.classList.add('s-oh');
-  else if(v==='Complete') sel.classList.add('s-co');
-  else if(v==='Blocked') sel.classList.add('s-bl');
-  else if(v==='Placeholder') sel.classList.add('s-ph');
-  else sel.classList.add('s-ns');
+  if(!sel) return;
+  sel.className = 'st-sel s-' + statusCls(sel.value);
 }
 
-function styledStatusSel(id, val, onchange, cls='st-sel'){
-  const opts = STATUS_OPTS.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('');
-  return `<select class="${cls}" onchange="${onchange}" id="${id}">${opts}</select>`;
+function statusCls(s){
+  if(s==='In Progress') return 'ip';
+  if(s==='On Hold') return 'oh';
+  if(s==='Complete') return 'co';
+  if(s==='Blocked') return 'bl';
+  if(s==='Placeholder') return 'ph';
+  if(s==='On Track') return 'tr';
+  return 'ns';
 }
 
 function nowStr(){ return new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
@@ -611,53 +586,54 @@ function computeTotals(){
   });
 }
 
-// ═══════════════════════════════════════════════════════════════
-// PROG STATUS SYNC (workplan ↔ Full Year ↔ Dashboard)
-// ═══════════════════════════════════════════════════════════════
-function syncProgStatus(id, val){
-  const p = portfolioPrograms.find(x=>x.id===id);
-  if(p){ p.status=val; }
-  // sync sibling selects
-  const selIds={'cost-out':'cost-status-sel','prime':'prime-status-sel','budget':'budget-status-sel'};
-  Object.entries(selIds).forEach(([k,sid])=>{ if(k===id){ const el=document.getElementById(sid); if(el){el.value=val;styleStatusSel(el);} }});
-  // update last upd
-  const updEl = document.getElementById(id.split('-')[0]+'-last-upd')||document.getElementById(id.replace('-close','').replace('-out','')+'-last-upd');
-  const allUpd=['cost-last-upd','prime-last-upd','budget-last-upd'];
-  allUpd.forEach(uid=>{
-    if(uid.startsWith(id.split('-')[0])||uid.startsWith(id.replace('-out','').replace('-close',''))){
-      const e=document.getElementById(uid); if(e) e.textContent=nowStr();
-    }
-  });
-  renderFY();
-  renderDashboard();
-  showSaved();
+function progName(p){
+  const link = p.tab ? `<a class="prog-link" onclick="showTab('${p.tab}')">${p.name}</a>` : p.name;
+  return `${link}${p.drivers?`<div class="prog-sub">${p.drivers}</div>`:''}`;
 }
 
-function onDashStatusChange(id, val){
-  syncProgStatus(id, val);
-  // re-style the select that triggered
-  const sel = document.querySelector(`select[onchange*="'${id}'"]`);
-  if(sel) styleStatusSel(sel);
+// ═══════════════════════════════════════════════════════════════
+// PROGRAM STATUS SYNC (workplan ↔ Full Year ↔ Dashboard)
+// ═══════════════════════════════════════════════════════════════
+function planStatus(plan){
+  const prog = portfolioPrograms.find(x=>x.tab===plan.id);
+  return prog ? prog.status : (plan.status||'Not Started');
+}
+
+function syncProgStatus(id, val){
+  const prog = portfolioPrograms.find(x=>x.id===id) || portfolioPrograms.find(x=>x.tab===id);
+  if(prog) prog.status = val;
+  const plan = D.plans.find(x=>x.id===(prog&&prog.tab ? prog.tab : id));
+  if(plan){
+    if(!prog) plan.status = val;
+    plan.lastUpd = nowStr();
+    const sel = document.getElementById(plan.id+'-status-sel');
+    if(sel){ sel.value = val; styleStatusSel(sel); }
+    setText(plan.id+'-last-upd', plan.lastUpd);
+  }
+  if(currentTab==='full-year') renderFY();
+  renderDashboard();
+  showSaved();
 }
 
 // ═══════════════════════════════════════════════════════════════
 // FULL YEAR TABLE
 // ═══════════════════════════════════════════════════════════════
+function catOptions(sel){
+  const list = CATS.includes(sel) ? CATS : [...CATS, sel];
+  return list.map(c=>`<option${c===sel?' selected':''}>${c}</option>`).join('');
+}
+
 function renderFY(){
   const tbody = document.getElementById('fy-tbody');
   if(!tbody) return;
-  tbody.innerHTML='';
-
-  // --- Portfolio-wide section ---
-  tbody.innerHTML += `<tr class="section-row"><td colspan="21">PORTFOLIO-WIDE PROGRAMS</td></tr>`;
+  let h = `<tr class="section-row"><td colspan="21">PORTFOLIO-WIDE PROGRAMS</td></tr>`;
   portfolioPrograms.forEach(p=>{
     const avg=p.alloc.reduce((a,b)=>a+b,0)/12;
     const moCells = MO.map((_,i)=>mcEditCell(p.id,i,p.alloc[i])).join('');
-    const catOpts = CATS.map(c=>`<option${c===p.cat?' selected':''}>${c}</option>`).join('');
-    tbody.innerHTML += `<tr>
+    h += `<tr>
       <td style="font-size:11px;font-weight:700;color:var(--ink3);">${p.num}</td>
-      <td class="prog-name"><a class="prog-link" onclick="showTab('${p.tab}')">${p.name}</a><div class="prog-sub">${p.drivers}</div></td>
-      <td><select class="fy-cat-sel" onchange="updateField('portf','${p.id}','cat',this.value)">${catOpts}</select></td>
+      <td class="prog-name">${progName(p)}</td>
+      <td><select class="fy-cat-sel" onchange="updateField('portf','${p.id}','cat',this.value)">${catOptions(p.cat)}</select></td>
       <td><input class="fy-co-input" value="${p.co}" onchange="updateField('portf','${p.id}','co',this.value)" style="width:80px;"></td>
       <td><select class="fy-pri-sel" onchange="updateField('portf','${p.id}','pri',this.value)">
         ${['A','B','C'].map(x=>`<option${x===p.pri?' selected':''}>${x}</option>`).join('')}
@@ -671,29 +647,22 @@ function renderFY(){
     </tr>`;
   });
 
-  // --- Other rows ---
-  let currentSection = null;
-  let sectionIdx = 0;
-  otherRows.forEach((item,ri)=>{
+  otherRows.forEach(item=>{
     if(item.section){
-      currentSection = item.section;
-      sectionIdx = ri;
-      tbody.innerHTML += `<tr class="section-row"><td colspan="21">${item.section}</td></tr>`;
+      h += `<tr class="section-row"><td colspan="21">${item.section}</td></tr>`;
       return;
     }
     const avg=item.alloc.reduce((a,b)=>a+b,0)/12;
     const moCells = MO.map((_,i)=>mcEditCell(item.id,i,item.alloc[i])).join('');
-    const catOpts = CATS.map(c=>`<option${c===item.cat?' selected':''}>${c}</option>`).join('');
-    const stCls = statusCls(item.status);
-    tbody.innerHTML += `<tr id="row-${item.id}">
+    h += `<tr id="row-${item.id}">
       <td style="font-size:11px;font-weight:700;color:var(--ink3);">${item.num}</td>
       <td class="prog-name"><input class="fy-name-input" value="${item.name}" onchange="updateField('other','${item.id}','name',this.value)"></td>
-      <td><select class="fy-cat-sel" onchange="updateField('other','${item.id}','cat',this.value)">${catOpts}</select></td>
+      <td><select class="fy-cat-sel" onchange="updateField('other','${item.id}','cat',this.value)">${catOptions(item.cat)}</select></td>
       <td><input class="fy-co-input" value="${item.co}" onchange="updateField('other','${item.id}','co',this.value)" style="width:80px;"></td>
       <td><select class="fy-pri-sel" onchange="updateField('other','${item.id}','pri',this.value)">
         ${['A','B','C'].map(x=>`<option${x===item.pri?' selected':''}>${x}</option>`).join('')}
       </select></td>
-      <td><select class="st-sel s-${stCls}" onchange="updateField('other','${item.id}','status',this.value);styleStatusSel(this)">
+      <td><select class="st-sel s-${statusCls(item.status)}" onchange="updateField('other','${item.id}','status',this.value);styleStatusSel(this)">
         ${STATUS_OPTS.map(o=>`<option${o===item.status?' selected':''}>${o}</option>`).join('')}
       </select></td>
       ${moCells}
@@ -702,32 +671,28 @@ function renderFY(){
     </tr>`;
   });
 
-  // Totals
+  h += `<tr><td colspan="21" style="height:10px;background:#F6F4F2;border-top:2px solid #44546A;padding:0;"></td></tr>`;
+  h += `<tr class="total-row" id="fy-total-row"></tr><tr class="avail-row" id="fy-avail-row"></tr>`;
+  tbody.innerHTML = h;
+  renderFYTotals();
+
+  const addWrap = document.getElementById('fy-add-btns');
+  if(addWrap){
+    const sections = otherRows.filter(r=>r.section).map(r=>r.section);
+    addWrap.innerHTML = sections.map(s=>`<button class="add-row-btn" onclick="addOtherRow('${s}')">+ Add row to ${s}</button>`).join('');
+  }
+}
+
+function renderFYTotals(){
+  const totRow = document.getElementById('fy-total-row');
+  const avRow = document.getElementById('fy-avail-row');
+  if(!totRow||!avRow) return;
   const tot = computeTotals();
   const totAvg = tot.reduce((a,b)=>a+b,0)/12;
   const totCells = tot.map(v=>{const pct=Math.round(v*100);const col=v>1?'#FF6B6B':v>0.85?'#F59E0B':'#FCDEC8';return`<td style="text-align:center;font-size:10px;font-weight:700;color:${col};padding:8px 2px;">${pct}%</td>`;}).join('');
-  tbody.innerHTML += `<tr><td colspan="21" style="height:10px;background:#F6F4F2;border-top:2px solid #44546A;padding:0;"></td></tr>`;
-  tbody.innerHTML += `<tr class="total-row"><td colspan="6" style="padding:10px 12px;letter-spacing:.06em;">TOTAL TIME ALLOCATION</td>${totCells}<td style="text-align:center;font-size:11px;font-weight:700;color:#FCDEC8;">${Math.round(totAvg*100)}%</td><td></td></tr>`;
+  totRow.innerHTML = `<td colspan="6" style="padding:10px 12px;letter-spacing:.06em;">TOTAL TIME ALLOCATION</td>${totCells}<td style="text-align:center;font-size:11px;font-weight:700;color:#FCDEC8;">${Math.round(totAvg*100)}%</td><td></td>`;
   const avCells = tot.map(v=>{const r=Math.round((1-v)*100);const col=r<0?'#FF6B6B':r<15?'#F59E0B':'#888';return`<td style="text-align:center;font-size:10px;color:${col};padding:7px 2px;">${r}%</td>`;}).join('');
-  tbody.innerHTML += `<tr class="avail-row"><td colspan="6" style="padding:7px 12px;letter-spacing:.06em;">AVAILABLE CAPACITY</td>${avCells}<td style="text-align:center;font-size:11px;color:#888;">${Math.round((1-totAvg)*100)}%</td><td></td></tr>`;
-
-  // Add-row buttons
-  const addWrap = document.getElementById('fy-add-btns');
-  if(addWrap){
-    const sections = ['PORTCO ENGAGEMENTS','RECURRING INTERNAL WORK','OTHER'];
-    addWrap.innerHTML = sections.map(s=>`<button class="add-row-btn" onclick="addOtherRow('${s}')">+ Add row to ${s}</button>`).join('');
-  }
-  // style all status selects
-  document.querySelectorAll('#fy-tbody .st-sel').forEach(styleStatusSel);
-}
-
-function statusCls(s){
-  if(s==='In Progress') return 'ip';
-  if(s==='On Hold') return 'oh';
-  if(s==='Complete') return 'co';
-  if(s==='Blocked') return 'bl';
-  if(s==='Placeholder') return 'ph';
-  return 'ns';
+  avRow.innerHTML = `<td colspan="6" style="padding:7px 12px;letter-spacing:.06em;">AVAILABLE CAPACITY</td>${avCells}<td style="text-align:center;font-size:11px;color:#888;">${Math.round((1-totAvg)*100)}%</td><td></td>`;
 }
 
 function updateField(type, id, field, val){
@@ -741,25 +706,26 @@ function updateField(type, id, field, val){
 }
 
 function addOtherRow(section){
-  // Find the last item in this section
   const newId = 'r'+Date.now();
-  let insertIdx = -1;
-  for(let i=otherRows.length-1;i>=0;i--){
-    if(!otherRows[i].section && otherRows[i-1] && (otherRows[i-1].section===section||insertIdx>-1)){insertIdx=i+1;break;}
-    if(otherRows[i].section===section){insertIdx=i+1;break;}
+  const secIdx = otherRows.findIndex(r=>r.section===section);
+  let insertIdx = otherRows.length;
+  if(secIdx>-1){
+    insertIdx = secIdx+1;
+    while(insertIdx<otherRows.length && !otherRows[insertIdx].section) insertIdx++;
   }
-  if(insertIdx===-1) insertIdx=otherRows.length;
-  // find max num
-  const maxNum = Math.max(...otherRows.filter(r=>!r.section&&r.num).map(r=>r.num),12);
+  const nums = [...portfolioPrograms, ...otherRows].filter(r=>!r.section&&r.num).map(r=>r.num);
+  const maxNum = nums.length ? Math.max(...nums) : 0;
   const newRow={id:newId,num:maxNum+1,name:'New Initiative',cat:CATS[0],co:'TBD',pri:'A',status:'Not Started',alloc:Array(12).fill(0)};
   otherRows.splice(insertIdx,0,newRow);
   renderFY();
+  renderDashboard();
   showSaved();
 }
 
 function deleteOtherRow(id){
   if(!confirm('Remove this row?')) return;
   otherRows = otherRows.filter(r=>r.id!==id);
+  D.otherRows = otherRows;
   renderFY();
   renderDashboard();
   showSaved();
@@ -769,20 +735,17 @@ function deleteOtherRow(id){
 // DASHBOARD
 // ═══════════════════════════════════════════════════════════════
 function renderDashboard(){
-  const now = new Date();
   const el = document.getElementById('dash-last-render');
-  if(el) el.textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  if(el) el.textContent = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
 
-  // --- KPIs ---
   const allRows = [...portfolioPrograms, ...otherRows.filter(r=>!r.section)];
   const activeRows = allRows.filter(r=>r.status!=='Placeholder');
   const total = activeRows.length;
   const ip = activeRows.filter(r=>r.status==='In Progress').length;
-  const co = activeRows.filter(r=>r.status==='Complete').length;
   const ns = activeRows.filter(r=>r.status==='Not Started').length;
   const oh = activeRows.filter(r=>r.status==='On Hold').length;
   const tot = computeTotals();
-  const curMonth = new Date().getMonth();
+  const curMonth = focusMonth();
   const curBW = Math.round(tot[curMonth]*100);
   const kpiEl = document.getElementById('dash-kpis');
   if(kpiEl) kpiEl.innerHTML = `
@@ -790,28 +753,20 @@ function renderDashboard(){
     <div class="kpi"><div class="kpi-l">In Progress</div><div class="kpi-v kpi-green">${ip}</div><div class="kpi-s">of ${total} initiatives</div><div class="kpi-bar"><div class="kpi-fill" style="width:${Math.round(ip/Math.max(total,1)*100)}%;background:var(--g3);"></div></div></div>
     <div class="kpi"><div class="kpi-l">Not Started</div><div class="kpi-v kpi-gray">${ns}</div><div class="kpi-s">of ${total} initiatives</div><div class="kpi-bar"><div class="kpi-fill" style="width:${Math.round(ns/Math.max(total,1)*100)}%;background:#A8A8A8;"></div></div></div>
     <div class="kpi"><div class="kpi-l">On Hold</div><div class="kpi-v" style="color:var(--amber);">${oh}</div><div class="kpi-s">of ${total} initiatives</div><div class="kpi-bar"><div class="kpi-fill" style="width:${Math.round(oh/Math.max(total,1)*100)}%;background:var(--amber);"></div></div></div>
-    <div class="kpi"><div class="kpi-l">${MO[curMonth]} Bandwidth</div><div class="kpi-v" style="color:${curBW>85?'var(--red)':curBW>65?'var(--amber)':'var(--ink)'}">${curBW}%</div><div class="kpi-s">allocated this month</div><div class="kpi-bar"><div class="kpi-fill" style="width:${Math.min(curBW,100)}%;background:${curBW>85?'var(--red)':curBW>65?'var(--amber)':'var(--g3)'};"></div></div></div>`;
+    <div class="kpi"><div class="kpi-l">${MO[curMonth]} ${YEAR} Bandwidth</div><div class="kpi-v" style="color:${curBW>85?'var(--red)':curBW>65?'var(--amber)':'var(--ink)'}">${curBW}%</div><div class="kpi-s">allocated this month</div><div class="kpi-bar"><div class="kpi-fill" style="width:${Math.min(curBW,100)}%;background:${curBW>85?'var(--red)':curBW>65?'var(--amber)':'var(--g3)'};"></div></div></div>`;
 
-  // --- Pie: by category ---
   renderPieType();
-  renderPieStatus(activeRows);
   renderBWChart(tot);
 
-  // --- Single unified initiatives table ---
   const ptbody = document.getElementById('dash-port-tbody');
   if(ptbody){
-    ptbody.innerHTML='';
-
-    // Portfolio-Wide section header row
-    ptbody.innerHTML+=`<tr class="section-row dash-section-row" data-section="PORTFOLIO-WIDE PROGRAMS"><td colspan="19">PORTFOLIO-WIDE PROGRAMS <span style="font-size:9px;font-weight:400;color:rgba(255,255,255,0.65);text-transform:none;letter-spacing:.02em;margin-left:10px;">Status syncs to/from individual workplans · Click name to open</span></td></tr>`;
-
-    // Portfolio-Wide rows
+    let h = `<tr class="section-row dash-section-row" data-section="PORTFOLIO-WIDE PROGRAMS"><td colspan="19">PORTFOLIO-WIDE PROGRAMS <span style="font-size:9px;font-weight:400;color:rgba(255,255,255,0.65);text-transform:none;letter-spacing:.02em;margin-left:10px;">Status syncs to/from individual workplans · Click name to open</span></td></tr>`;
     portfolioPrograms.forEach(p=>{
       const avg=p.alloc.reduce((a,b)=>a+b,0)/12;
       const moCells=MO.map((m,i)=>mcReadCell(p.alloc[i],m)).join('');
-      ptbody.innerHTML+=`<tr class="dash-data-row" data-status="${p.status}" data-priority="${p.pri}" data-section="PORTFOLIO-WIDE PROGRAMS">
+      h+=`<tr class="dash-data-row" data-status="${p.status}" data-priority="${p.pri}" data-section="PORTFOLIO-WIDE PROGRAMS">
         <td style="font-size:11px;font-weight:700;color:var(--ink3);">${p.num}</td>
-        <td class="prog-name"><a class="prog-link" onclick="showTab('${p.tab}')">${p.name}</a><div class="prog-sub">${p.drivers}</div></td>
+        <td class="prog-name">${progName(p)}</td>
         <td style="font-size:11px;color:var(--ink3);">${p.cat}</td>
         <td style="font-size:11px;">${p.co}</td>
         <td>${priBadge(p.pri)}</td>
@@ -821,13 +776,12 @@ function renderDashboard(){
       </tr>`;
     });
 
-    // Other rows (Portco Engagements, Recurring Internal, Other)
     let curSection='';
     otherRows.forEach(item=>{
-      if(item.section){ curSection=item.section; ptbody.innerHTML+=`<tr class="section-row dash-section-row" data-section="${item.section}"><td colspan="19">${item.section}</td></tr>`; return; }
+      if(item.section){ curSection=item.section; h+=`<tr class="section-row dash-section-row" data-section="${item.section}"><td colspan="19">${item.section}</td></tr>`; return; }
       const avg=item.alloc.reduce((a,b)=>a+b,0)/12;
       const moCells=MO.map((m,i)=>mcReadCell(item.alloc[i],m)).join('');
-      ptbody.innerHTML+=`<tr class="dash-data-row" data-status="${item.status}" data-priority="${item.pri}" data-section="${curSection}">
+      h+=`<tr class="dash-data-row" data-status="${item.status}" data-priority="${item.pri}" data-section="${curSection}">
         <td style="font-size:11px;font-weight:700;color:var(--ink3);">${item.num}</td>
         <td class="prog-name">${item.name}</td>
         <td style="font-size:11px;color:var(--ink3);">${item.cat}</td>
@@ -839,22 +793,19 @@ function renderDashboard(){
       </tr>`;
     });
 
-    // Spacer + Grand total + Available capacity
-    const grand=computeTotals();
-    const grandAvg=grand.reduce((a,b)=>a+b,0)/12;
-    ptbody.innerHTML+=`<tr class="dash-totals-row"><td colspan="19" style="height:10px;background:#F6F4F2;border-top:2px solid #44546A;padding:0;"></td></tr>`;
-    ptbody.innerHTML+=`<tr class="total-row dash-totals-row"><td colspan="6" style="padding:10px 12px;font-size:11px;letter-spacing:.06em;">TOTAL TIME ALLOCATION</td>${grand.map(v=>{const p=Math.round(v*100);const cv=v>1?'#FF6B6B':v>0.85?'#F59E0B':'#FCDEC8';return`<td style="text-align:center;font-size:10px;font-weight:700;color:${cv};padding:8px 2px;">${p}%</td>`;}).join('')}<td style="text-align:center;font-weight:700;font-size:11px;color:#FCDEC8;">${Math.round(grandAvg*100)}%</td></tr>`;
-    ptbody.innerHTML+=`<tr class="dash-totals-row" style="background:#ffffff;"><td colspan="6" style="padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#1A1A1A;text-transform:uppercase;">AVAILABLE CAPACITY</td>${grand.map(v=>{const r=Math.round((1-v)*100);const col=r<0?'#C0392B':r===0?'#1A1A1A':'#2D7A10';return`<td style="text-align:center;font-size:10px;font-weight:700;color:${col};padding:8px 2px;">${r>0?'+':''}${r}%</td>`;}).join('')}<td style="text-align:center;font-size:11px;font-weight:700;color:${Math.round((1-grandAvg)*100)<0?'#C0392B':Math.round((1-grandAvg)*100)===0?'#1A1A1A':'#2D7A10'};">${Math.round((1-grandAvg)*100)>0?'+':''}${Math.round((1-grandAvg)*100)}%</td></tr>`;
+    const grandAvg=tot.reduce((a,b)=>a+b,0)/12;
+    const ga=Math.round((1-grandAvg)*100);
+    h+=`<tr class="dash-totals-row"><td colspan="19" style="height:10px;background:#F6F4F2;border-top:2px solid #44546A;padding:0;"></td></tr>`;
+    h+=`<tr class="total-row dash-totals-row"><td colspan="6" style="padding:10px 12px;font-size:11px;letter-spacing:.06em;">TOTAL TIME ALLOCATION</td>${tot.map(v=>{const p=Math.round(v*100);const cv=v>1?'#FF6B6B':v>0.85?'#F59E0B':'#FCDEC8';return`<td style="text-align:center;font-size:10px;font-weight:700;color:${cv};padding:8px 2px;">${p}%</td>`;}).join('')}<td style="text-align:center;font-weight:700;font-size:11px;color:#FCDEC8;">${Math.round(grandAvg*100)}%</td></tr>`;
+    h+=`<tr class="dash-totals-row" style="background:#ffffff;"><td colspan="6" style="padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#1A1A1A;text-transform:uppercase;">AVAILABLE CAPACITY</td>${tot.map(v=>{const r=Math.round((1-v)*100);const col=r<0?'#C0392B':r===0?'#1A1A1A':'#2D7A10';return`<td style="text-align:center;font-size:10px;font-weight:700;color:${col};padding:8px 2px;">${r>0?'+':''}${r}%</td>`;}).join('')}<td style="text-align:center;font-size:11px;font-weight:700;color:${ga<0?'#C0392B':ga===0?'#1A1A1A':'#2D7A10'};">${ga>0?'+':''}${ga}%</td></tr>`;
+    ptbody.innerHTML = h;
   }
 
-  // Legend
   const legendEl=document.getElementById('dash-legend-row');
   if(legendEl) legendEl.innerHTML=`<span style="font-weight:600;color:var(--ink2);">Gradient key:</span><span class="leg-item"><span class="leg-dot" style="background:var(--g1)"></span>1–9%</span><span class="leg-item"><span class="leg-dot" style="background:var(--g2)"></span>10–19%</span><span class="leg-item"><span class="leg-dot" style="background:var(--g3)"></span>20–29%</span><span class="leg-item"><span class="leg-dot" style="background:var(--g4)"></span>30–39%</span><span class="leg-item"><span class="leg-dot" style="background:var(--g5)"></span>40%+</span>`;
 
-  // Re-apply any active filter after re-render
   applyDashFilter();
 }
-
 
 // ═══════════════════════════════════════════════════════════════
 // DASHBOARD FILTER (status + priority)
@@ -863,36 +814,22 @@ function applyDashFilter(){
   const statusF = document.getElementById('filter-status')?.value || '';
   const priF = document.getElementById('filter-priority')?.value || '';
   const active = statusF || priF;
-
   const tbody = document.getElementById('dash-port-tbody');
   if(!tbody) return;
-
-  // Show/hide data rows based on filter
   tbody.querySelectorAll('.dash-data-row').forEach(row=>{
     const st = row.getAttribute('data-status');
     const pr = row.getAttribute('data-priority');
-    const match = (!statusF || st===statusF) && (!priF || pr===priF);
-    row.style.display = match ? '' : 'none';
+    row.style.display = ((!statusF || st===statusF) && (!priF || pr===priF)) ? '' : 'none';
   });
-
-  // Section headers: hide if no visible data rows follow in that section
   tbody.querySelectorAll('.dash-section-row').forEach(sec=>{
     const secName = sec.getAttribute('data-section');
-    const hasVisible = [...tbody.querySelectorAll(`.dash-data-row[data-section="${secName}"]`)]
-      .some(r=>r.style.display !== 'none');
+    const hasVisible = [...tbody.querySelectorAll('.dash-data-row')]
+      .some(r=>r.getAttribute('data-section')===secName && r.style.display !== 'none');
     sec.style.display = hasVisible ? '' : 'none';
   });
-
-  // Totals/available rows: hide when a filter is active (they'd be misleading)
-  tbody.querySelectorAll('.dash-totals-row').forEach(r=>{
-    r.style.display = active ? 'none' : '';
-  });
-
-  // Show/hide Clear button
+  tbody.querySelectorAll('.dash-totals-row').forEach(r=>{ r.style.display = active ? 'none' : ''; });
   const clearBtn = document.getElementById('filter-clear');
   if(clearBtn) clearBtn.style.display = active ? 'inline-block' : 'none';
-
-  // Hide the gradient legend row when filtering (totals hidden anyway)
   const legend = document.getElementById('dash-legend-row');
   if(legend) legend.style.opacity = active ? '0.5' : '1';
 }
@@ -903,40 +840,10 @@ function clearDashFilter(){
   applyDashFilter();
 }
 
-// ── Pie chart helpers ──────────────────────────────────────────
-// ── Sunstone bar chart palette ─────────────────────────────────
-// Primary orange fading through warm grays — clean, on-brand
-const BAR_PALETTE=['#E8500A','#F26522','#C8400A','#1A1A1A','#3A3A3A','#6B6B6B','#A8A8A8','#D0CBC4'];
-const TYPE_COLORS_MAP={'Portfolio-Wide':'#E8500A','Portco Engagements':'#1A1A1A','Recurring Internal':'#6B6B6B','Other':'#D0CBC4'};
-const STATUS_COLORS={'In Progress':'#2D7A10','Not Started':'#A8A8A8','On Hold':'#D97706','Complete':'#E8500A','Blocked':'#C0392B','Placeholder':'#6D28D9'};
-
-function renderHBar(containerId, entries, total, colors){
-  const el=document.getElementById(containerId);
-  if(!el) return;
-  const maxVal=entries[0]?entries[0][1]:1;
-  el.innerHTML=entries.map(([label,val],i)=>{
-    const pct=Math.round(val/total*100);
-    const barW=Math.round(val/maxVal*100); // bars relative to largest
-    const col=Array.isArray(colors)?colors[i%colors.length]:colors[label]||BAR_PALETTE[i%BAR_PALETTE.length];
-    return `<div class="hbar-row">
-      <div style="min-width:0;">
-        <div class="hbar-top">
-          <span class="hbar-label">${label}</span>
-          <span class="hbar-pct">${pct}%</span>
-        </div>
-        <div class="hbar-track"><div class="hbar-fill" style="width:${barW}%;background:${col};"></div></div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-/* renderPieCat removed */
-
-// ── Donut drawing helpers ─────────────────────────────────────
+// ── Donut helpers ─────────────────────────────────────────────
 const DONUT_COLORS={'Portfolio-Wide':'#E8500A','Portco Engagements':'#1A1A1A','Recurring Internal':'#6B6B6B','Other':'#D0CBC4'};
 
 function buildTypeMap(allocFn){
-  // allocFn(row) returns a number for the value to sum
   const m={'Portfolio-Wide':0,'Portco Engagements':0,'Recurring Internal':0,'Other':0};
   portfolioPrograms.forEach(r=>{ m['Portfolio-Wide']+=allocFn(r); });
   let cur='';
@@ -948,32 +855,23 @@ function buildTypeMap(allocFn){
   return m;
 }
 
-function drawEngagementDonut(svgId, centerId, centerPct, centerLabel, entries, total){
+function drawEngagementDonut(svgId, centerId, centerPct, entries, total){
   const svg=document.getElementById(svgId);
   const ctr=document.getElementById(centerId);
   if(!svg) return;
-
-  // SVG coordinate space: 170×170, ring centered at (85,85)
-  // Extra margin around ring for callout labels: ring R=52, label zone up to R=82
-  const VB=170, cx=85, cy=85, R=52, IR=34;
+  const cx=85, cy=85, R=52, IR=34;
   svg.innerHTML='';
-
-  // Background ring
   const bg=document.createElementNS('http://www.w3.org/2000/svg','circle');
   bg.setAttribute('cx',cx); bg.setAttribute('cy',cy);
   bg.setAttribute('r',(R+IR)/2); bg.setAttribute('fill','none');
   bg.setAttribute('stroke','#EDE9E5'); bg.setAttribute('stroke-width',R-IR);
   svg.appendChild(bg);
-
-  // Draw arcs + callout labels
   let angle=-Math.PI/2;
   entries.forEach(([label,val])=>{
     const frac=val/total;
-    const sweep=frac*2*Math.PI;
+    const sweep=Math.min(frac,0.9999)*2*Math.PI;
     const midAngle=angle+sweep/2;
     const end=angle+sweep;
-
-    // Arc segment
     const x1=cx+R*Math.cos(angle),   y1=cy+R*Math.sin(angle);
     const x2=cx+R*Math.cos(end),     y2=cy+R*Math.sin(end);
     const ix1=cx+IR*Math.cos(end),   iy1=cy+IR*Math.sin(end);
@@ -985,111 +883,63 @@ function drawEngagementDonut(svgId, centerId, centerPct, centerLabel, entries, t
     path.setAttribute('fill',DONUT_COLORS[label]||'#888');
     path.setAttribute('stroke','#fff'); path.setAttribute('stroke-width','1.5');
     svg.appendChild(path);
-
-    // Callout: only draw if segment >= 5%
     if(frac>=0.05){
       const pct=Math.round(frac*100);
-      // Point on the outer edge of the ring (midpoint of arc)
-      const armR=R+4;   // start of leader line (just outside ring)
-      const labelR=R+18; // end of leader line / label position
-      const lx1=cx+armR*Math.cos(midAngle);
-      const ly1=cy+armR*Math.sin(midAngle);
-      const lx2=cx+labelR*Math.cos(midAngle);
-      const ly2=cy+labelR*Math.sin(midAngle);
-      // Horizontal tick
+      const armR=R+4, labelR=R+18;
+      const lx1=cx+armR*Math.cos(midAngle), ly1=cy+armR*Math.sin(midAngle);
+      const lx2=cx+labelR*Math.cos(midAngle), ly2=cy+labelR*Math.sin(midAngle);
       const tickDir=Math.cos(midAngle)>=0?1:-1;
-      const tickLen=8;
-      const lx3=lx2+tickDir*tickLen;
-      const ly3=ly2;
-
-      // Leader line
+      const lx3=lx2+tickDir*8, ly3=ly2;
       const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
       line.setAttribute('points',`${lx1.toFixed(1)},${ly1.toFixed(1)} ${lx2.toFixed(1)},${ly2.toFixed(1)} ${lx3.toFixed(1)},${ly3.toFixed(1)}`);
-      line.setAttribute('fill','none');
-      line.setAttribute('stroke','#1A1A1A');
-      line.setAttribute('stroke-width','1');
+      line.setAttribute('fill','none'); line.setAttribute('stroke','#1A1A1A'); line.setAttribute('stroke-width','1');
       svg.appendChild(line);
-
-      // Percent label at end of tick
-      const textAnchor=tickDir>=0?'start':'end';
-      const tx=lx3+(tickDir>=0?2:-2);
-      const ty=ly3+3.5; // vertical center
       const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
-      txt.setAttribute('x',tx.toFixed(1)); txt.setAttribute('y',ty.toFixed(1));
-      txt.setAttribute('text-anchor',textAnchor);
+      txt.setAttribute('x',(lx3+(tickDir>=0?2:-2)).toFixed(1)); txt.setAttribute('y',(ly3+3.5).toFixed(1));
+      txt.setAttribute('text-anchor',tickDir>=0?'start':'end');
       txt.setAttribute('font-size','10'); txt.setAttribute('font-weight','700');
-      txt.setAttribute('fill','#1A1A1A');
-      txt.setAttribute('font-family','DM Sans,sans-serif');
+      txt.setAttribute('fill','#1A1A1A'); txt.setAttribute('font-family','DM Sans,sans-serif');
       txt.textContent=pct+'%';
       svg.appendChild(txt);
     }
-
     angle=end;
   });
-
-  // Center label
   if(ctr) ctr.innerHTML=`
     <span style="font-family:var(--fd);font-size:19px;font-weight:700;color:var(--ink);line-height:1;">${centerPct}%</span>
     <span style="font-size:7.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;">Allocated</span>`;
 }
 
 function renderPieType(){
-  const curMo=new Date().getMonth();
-  const curMoName=MO[curMo];
-
-  // Update current month label
-  const lbl=document.getElementById('cur-mo-label');
-  if(lbl) lbl.textContent=curMoName+' '+new Date().getFullYear();
-
-  // Full-year type map: sum all 12 months
+  const curMo=focusMonth();
+  setText('cur-mo-label', MO[curMo]+' '+YEAR);
   const fyMap=buildTypeMap(r=>r.alloc.reduce((a,b)=>a+b,0));
   const fyTotal=Object.values(fyMap).reduce((a,b)=>a+b,0)||1;
   const fyEntries=Object.entries(fyMap).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
   const grandTot=computeTotals();
   const fyPct=Math.round(grandTot.reduce((a,b)=>a+b,0)/12*100);
-
-  // Current month type map: single month index
   const cmMap=buildTypeMap(r=>r.alloc[curMo]||0);
   const cmTotal=Object.values(cmMap).reduce((a,b)=>a+b,0)||1;
   const cmEntries=Object.entries(cmMap).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
   const cmPct=Math.round(grandTot[curMo]*100);
-
-  drawEngagementDonut('donut-fy-svg','donut-fy-center', fyPct,'Allocated', fyEntries, fyTotal);
-  drawEngagementDonut('donut-cm-svg','donut-cm-center', cmPct,'Allocated', cmEntries, cmTotal);
-
-  // Shared legend (color swatches + labels only, no %)
+  drawEngagementDonut('donut-fy-svg','donut-fy-center', fyPct, fyEntries, fyTotal);
+  drawEngagementDonut('donut-cm-svg','donut-cm-center', cmPct, cmEntries, cmTotal);
   const leg=document.getElementById('donut-shared-legend');
   if(leg){
     leg.innerHTML=Object.entries(DONUT_COLORS).map(([label,col])=>
       `<div style="display:flex;align-items:center;gap:5px;">
         <span style="width:8px;height:8px;border-radius:1px;background:${col};flex-shrink:0;display:block;"></span>
         <span style="font-size:10px;color:var(--ink2);font-weight:500;">${label}</span>
-      </div>`
-    ).join('');
+      </div>`).join('');
   }
 }
-
-function renderPieStatus(allRows){ /* no-op */ }
 
 function renderBWChart(tot){
   const el=document.getElementById('bw-chart');
   if(!el) return;
-  const curMo=new Date().getMonth();
-
-  // Re-render on next frame to ensure el has width
+  const curMo=focusMonth();
   if(!el.clientWidth){ setTimeout(()=>renderBWChart(tot),50); return; }
-
-  const CEILING=1.2;
-  const W=el.clientWidth;
-  const colW=W/12;
-  const chartH=90;
-  const labelH=16;
-  const pctH=13;
-  const totalH=chartH+labelH+pctH+6; // +6 for dot
-  const GAP=1;
-
-  // Pure capacity color scale — no current-month color change
-  // ≤50%: light gray  |  51-85%: near-black  |  86-100%: amber  |  >100%: red
+  const CEILING=1.2, W=el.clientWidth, colW=W/12, chartH=90, labelH=16, pctH=13;
+  const totalH=chartH+labelH+pctH+6, GAP=1;
   function barColor(v){
     if(v>1)      return {fill:'#C0392B', label:'#C0392B'};
     if(v>0.85)   return {fill:'#D97706', label:'#D97706'};
@@ -1097,39 +947,20 @@ function renderBWChart(tot){
     if(v>0)      return {fill:'#1A1A1A', label:'#A8A8A8'};
     return              {fill:'#E2DDD8', label:'#C8C0B8'};
   }
-
   let svg='';
-  // Dashed reference line at 100%
   const refY=pctH+Math.round((1-1/CEILING)*chartH);
   svg+=`<line x1="0" y1="${refY}" x2="${W}" y2="${refY}" stroke="#E2DDD8" stroke-width="1" stroke-dasharray="3,2"/>`;
-
   MO.forEach((m,i)=>{
-    const v=tot[i];
-    const pct=Math.round(v*100);
+    const v=tot[i], pct=Math.round(v*100);
     const {fill,label}=barColor(v);
     const barH=Math.min(Math.round(v/CEILING*chartH),chartH);
-    const x=i*colW+GAP/2;
-    const bw=colW-GAP;
-    const y=pctH+chartH-barH;
-
-    // Bar
+    const x=i*colW+GAP/2, bw=colW-GAP, y=pctH+chartH-barH;
     if(barH>0) svg+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH.toFixed(1)}" fill="${fill}"/>`;
-
-    // % label above bar
-    if(pct>0){
-      const lblY=Math.max(y-2, pctH);
-      svg+=`<text x="${(x+bw/2).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${label}" font-family="DM Sans,sans-serif">${pct}%</text>`;
-    }
-
-    // Month label — current month in orange, others gray. Pure identifier, no capacity meaning.
+    if(pct>0) svg+=`<text x="${(x+bw/2).toFixed(1)}" y="${Math.max(y-2,pctH).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${label}" font-family="DM Sans,sans-serif">${pct}%</text>`;
     const moY=pctH+chartH+labelH-2;
-    const moFill=i===curMo?'#E8500A':'#A8A8A8';
-    svg+=`<text x="${(x+bw/2).toFixed(1)}" y="${moY}" text-anchor="middle" font-size="9" font-weight="${i===curMo?'700':'500'}" fill="${moFill}" font-family="DM Sans,sans-serif">${m.toUpperCase()}</text>`;
-
-    // Orange dot under current month label
+    svg+=`<text x="${(x+bw/2).toFixed(1)}" y="${moY}" text-anchor="middle" font-size="9" font-weight="${i===curMo?'700':'500'}" fill="${i===curMo?'#E8500A':'#A8A8A8'}" font-family="DM Sans,sans-serif">${m.toUpperCase()}</text>`;
     if(i===curMo) svg+=`<circle cx="${(x+bw/2).toFixed(1)}" cy="${pctH+chartH+labelH+3}" r="2" fill="#E8500A"/>`;
   });
-
   const overMonths=MO.filter((_,i)=>tot[i]>1);
   el.innerHTML=`<div class="vbar-wrap">
     <svg class="vbar-svg" viewBox="0 0 ${W} ${totalH}" height="${totalH}" style="display:block;width:100%;">${svg}</svg>
@@ -1138,21 +969,43 @@ function renderBWChart(tot){
 }
 
 // ═══════════════════════════════════════════════════════════════
-// WORKPLAN PHASES
+// WORKPLAN TABS (one per plan in the selected year)
 // ═══════════════════════════════════════════════════════════════
-function renderPhases(containerId, phases){
-  const el=document.getElementById(containerId);
+function renderPlans(){
+  const wrap=document.getElementById('plan-tabs');
+  if(!wrap) return;
+  wrap.innerHTML = D.plans.map(p=>{
+    const meta=(p.meta||[]).map(([k,v])=>`<span><strong>${k}:</strong> ${v}</span>`).join('');
+    const st=planStatus(p);
+    return `<div id="tab-${p.id}" class="section-hidden">
+      <div class="plan-head"><h2>${p.title}</h2><div class="plan-meta">${meta}</div></div>
+      <div class="plan-status-bar">
+        <span class="psb-label">Program Status (syncs to Dashboard &amp; Full Year):</span>
+        <select class="st-sel s-${statusCls(st)}" id="${p.id}-status-sel" onchange="syncProgStatus('${p.id}',this.value)">
+          ${STATUS_OPTS.map(o=>`<option${o===st?' selected':''}>${o}</option>`).join('')}
+        </select>
+        <span class="psb-last">Last updated: <span id="${p.id}-last-upd">${p.lastUpd||'—'}</span></span>
+      </div>
+      ${p.banner?`<div class="wip-banner">${p.banner}</div>`:''}
+      <div id="${p.id}-phase-container"></div>
+      <div class="log-section"><div class="log-title">Notes &amp; Activity Log</div><div id="${p.logKey}-log-list"></div><div class="log-add"><input class="log-input" id="${p.logKey}-log-input" placeholder="Add note…" onkeydown="if(event.key==='Enter')addLog('${p.logKey}')"><button class="log-btn" onclick="addLog('${p.logKey}')">Add</button></div></div>
+    </div>`;
+  }).join('');
+  D.plans.forEach(p=>{ renderPhases(p); renderLog(p.logKey); });
+}
+
+function renderPhases(plan){
+  const el=document.getElementById(plan.id+'-phase-container');
   if(!el) return;
-  el.innerHTML='';
-  phases.forEach((ph,pi)=>{
-    const phId=containerId+'-ph'+pi;
-    const collapsed = ph.status==='Complete';  // auto-collapse completed phases
-    el.innerHTML+=`<div class="phase-block">
+  el.innerHTML = plan.phases.map((ph,pi)=>{
+    const phId=plan.id+'-ph'+pi;
+    const collapsed = ph.status==='Complete';
+    return `<div class="phase-block">
       <div class="phase-hdr" onclick="togglePhase('${phId}')">
         <span class="ph-badge">Phase ${pi+1}</span>
         <span class="ph-title">${ph.title}</span>
         <div class="ph-meta">
-          <select class="st-sel" onclick="event.stopPropagation()" onchange="styleStatusSel(this)">
+          <select class="st-sel s-${statusCls(ph.status)}" onclick="event.stopPropagation()" onchange="setPhase('${plan.id}',${pi},this.value);styleStatusSel(this)">
             ${STATUS_OPTS.map(o=>`<option${o===ph.status?' selected':''}>${o}</option>`).join('')}
           </select>
           <span class="ph-dates">${ph.dates}</span>
@@ -1171,53 +1024,56 @@ function renderPhases(containerId, phases){
             <th>Dur.</th>
             <th style="min-width:160px;">Output / Notes</th>
           </tr></thead>
-          <tbody>
-            ${ph.tasks.map(t=>renderTaskRow(t)).join('')}
-          </tbody>
+          <tbody>${ph.tasks.map((t,ti)=>renderTaskRow(plan.id,pi,ti,t)).join('')}</tbody>
         </table>
       </div>
     </div>`;
-    // style selects after injection
-    setTimeout(()=>{
-      document.querySelectorAll(`#${phId}-body .st-sel`).forEach(styleStatusSel);
-      document.querySelectorAll(`#${phId}-body .t-st-sel`).forEach(sel=>{
-        const v=sel.value;
-        sel.className=`t-st-sel ts-${statusCls(v)}`;
-      });
-    },0);
-  });
+  }).join('');
 }
 
-function renderTaskRow(t){
+function renderTaskRow(planId, pi, ti, t){
   if(t.milestone){
     return `<tr class="t-milestone"><td class="t-num" style="white-space:nowrap;">${t.num.replace(/u$/,'')} ◆</td><td colspan="7">${t.task}</td></tr>`;
   }
-  const ownerOpts=OWNERS.map(o=>`<option${o===t.owner?' selected':''}>${o}</option>`).join('');
-  const stCls=`ts-${statusCls(t.status||'Not Started')}`;
+  const ref=`'${planId}',${pi},${ti}`;
+  const ownerOpts=(OWNERS.includes(t.owner)?OWNERS:[...OWNERS,t.owner]).map(o=>`<option${o===t.owner?' selected':''}>${o}</option>`).join('');
+  const st=t.status||'Not Started';
   return `<tr>
     <td class="t-num">${t.num}</td>
     <td class="t-task t-sub">${t.task}</td>
-    <td><select class="t-st-sel ${stCls}" onchange="this.className='t-st-sel ts-'+statusCls(this.value);showSaved();">
-      ${['Not Started','In Progress','Complete','On Hold','Blocked','On Track'].map(o=>`<option${o===(t.status||'Not Started')?' selected':''}>${o}</option>`).join('')}
+    <td><select class="t-st-sel ts-${statusCls(st)}" onchange="setTask(${ref},'status',this.value);this.className='t-st-sel ts-'+statusCls(this.value);">
+      ${TASK_STATUS_OPTS.map(o=>`<option${o===st?' selected':''}>${o}</option>`).join('')}
     </select></td>
-    <td><select class="t-owner-sel">${ownerOpts}</select></td>
-    <td><div class="t-date-wrap"><input class="t-date-inp" type="date" value="${t.start||''}" onchange="calcDur(this)" style="width:110px;"><span class="cal-icon" onclick="this.previousElementSibling.showPicker&&this.previousElementSibling.showPicker()">📅</span></div></td>
-    <td><div class="t-date-wrap"><input class="t-date-inp" type="date" value="${t.end||''}" onchange="calcDur(this)" style="width:110px;"><span class="cal-icon" onclick="this.previousElementSibling.showPicker&&this.previousElementSibling.showPicker()">📅</span></div></td>
-    <td class="t-dur" id="dur-${t.num}">${t.dur||'—'}</td>
+    <td><select class="t-owner-sel" onchange="setTask(${ref},'owner',this.value)">${ownerOpts}</select></td>
+    <td><div class="t-date-wrap"><input class="t-date-inp" type="date" value="${t.start||''}" onchange="onTaskDate(this,${ref},'start')" style="width:110px;"><span class="cal-icon" onclick="this.previousElementSibling.showPicker&&this.previousElementSibling.showPicker()">📅</span></div></td>
+    <td><div class="t-date-wrap"><input class="t-date-inp" type="date" value="${t.end||''}" onchange="onTaskDate(this,${ref},'end')" style="width:110px;"><span class="cal-icon" onclick="this.previousElementSibling.showPicker&&this.previousElementSibling.showPicker()">📅</span></div></td>
+    <td class="t-dur">${t.dur||'—'}</td>
     <td class="t-output">${t.output||''}</td>
   </tr>`;
 }
 
-function calcDur(inp){
+// Workplan edits are written straight into the year's data, so they survive
+// switching years and are included in the download.
+function findPlan(planId){ return D.plans.find(p=>p.id===planId); }
+function setPhase(planId, pi, val){
+  const pl=findPlan(planId); if(pl&&pl.phases[pi]) pl.phases[pi].status=val;
+  showSaved();
+}
+function setTask(planId, pi, ti, field, val){
+  const pl=findPlan(planId); const t=pl&&pl.phases[pi]&&pl.phases[pi].tasks[ti];
+  if(t) t[field]=val;
+  showSaved();
+}
+function onTaskDate(inp, planId, pi, ti, field){
+  setTask(planId, pi, ti, field, inp.value);
   const row=inp.closest('tr');
   const dates=row.querySelectorAll('.t-date-inp');
-  if(dates.length<2) return;
   const s=new Date(dates[0].value), e=new Date(dates[1].value);
   if(isNaN(s)||isNaN(e)) return;
   const days=Math.round((e-s)/86400000)+1;
-  const durCell=row.querySelector('.t-dur');
-  if(durCell) durCell.textContent=days>0?days+'d':'—';
-  showSaved();
+  const txt=days>0?days+'d':'—';
+  row.querySelector('.t-dur').textContent=txt;
+  setTask(planId, pi, ti, 'dur', txt);
 }
 
 function togglePhase(id){
@@ -1229,27 +1085,18 @@ function togglePhase(id){
   if(chev){ chev.textContent=hidden?'▾':'▸'; chev.classList.toggle('open',hidden); }
 }
 
-// ─── Cost Out Phases ───────────────────────────────────────────
-const costPhases=[{title:"Project Definition, Validation & Launch",status:"Complete",dates:"Feb 23 – Mar 13, 2026 · 3 Wks",tasks:[{num:"1.1",task:"Partner short list, key questions and intros",status:"Complete",owner:"RA",start:"2026-02-23",end:"2026-02-27",dur:"5d",output:"Shortlist + intro calls completed"},{num:"1.2",task:"NDAs signed; share high-level portfolio spend",status:"Complete",owner:"RA",start:"2026-03-02",end:"2026-03-06",dur:"5d",output:"Clean high-level portfolio spend overview"},{num:"1.3",task:"Define approach by spend bucket; continued partner discussions; confirm universal vendor spend cube template",status:"Complete",owner:"RA",start:"2026-03-09",end:"2026-03-13",dur:"5d",output:"Refined plan of attack + universal template"},{num:"1u",task:"RA+SL Phase 2 Go/No-Go decision · Mar 13, 2026",milestone:true}]},{title:"Securing Sunstone Alignment & Engaging Portfolio",status:"Complete",dates:"Mar 16 – Apr 24, 2026 · 6 Wks",tasks:[{num:"2.1",task:"Build tight decision deck for FLT (rationale, pilot cohort, partner fee/model, governance, expected savings range)",status:"Complete",owner:"RA",start:"2026-03-16",end:"2026-03-27",dur:"12d",output:"Decision deck for partners"},{num:"2.2",task:"POG presentation to partners",status:"Complete",owner:"SL",start:"2026-03-30",end:"2026-03-30",dur:"1d",output:""},{num:"2.2u",task:"Partner Go/No-Go sign-off · Mar 30, 2026 · Explicit decision + approved next-step timeline",milestone:true},{num:"2.3",task:"Iterate presentation as needed",status:"Complete",owner:"RA",start:"2026-03-30",end:"2026-04-03",dur:"5d",output:""},{num:"2.4",task:"POG presentation to IC",status:"Complete",owner:"RA",start:"2026-03-30",end:"2026-04-03",dur:"5d",output:""},{num:"2.5",task:"CFO outreach with presentation; distribute vendor spend template w/ 10-day turnaround ask",status:"Complete",owner:"RA",start:"2026-04-06",end:"2026-04-06",dur:"1d",output:"CFO alignment + confirmed pilot candidates"},{num:"2.6",task:"Ongoing FinOps assistance for PortCos re: the data ask",status:"Complete",owner:"RA",start:"2026-04-06",end:"2026-04-17",dur:"12d",output:""}]},{title:"Identifying Cost Opportunities & Selecting Partner Strategy",status:"Complete",dates:"Apr 27 – May 29, 2026 · 4 Wks",tasks:[{num:"3.1",task:"Receive data from CFOs; distribute to partners (2) with tight turnaround for bounded proposals",status:"Complete",owner:"RA",start:"2026-04-27",end:"2026-05-01",dur:"5d",output:""},{num:"3.2",task:"Receive, review and score/summarize proposals",status:"Complete",owner:"RA",start:"2026-05-04",end:"2026-05-08",dur:"5d",output:"Bounded partner proposals + pilot plan"},{num:"3.3",task:"Finalize partner strategy (who and how)",status:"Complete",owner:"RA",start:"2026-05-11",end:"2026-05-15",dur:"5d",output:""},{num:"3.4",task:"Create portfolio-specific and portfolio-wide cost-out tracker",status:"Complete",owner:"RA/Partner",start:"2026-05-18",end:"2026-05-22",dur:"5d",output:""},{num:"3.5",task:"Finalize plan with partner, modify agreement as needed, and sign",status:"Complete",owner:"RA",start:"2026-05-25",end:"2026-05-29",dur:"5d",output:""},{num:"3.5u",task:"Partner strategy terms and execution plans finalized · May 29, 2026",milestone:true}]},{title:"Negotiate and Implement Initial Cost Savings",status:"In Progress",dates:"Jun 1 – Oct 22, 2026 · 5 Months",tasks:[{num:"4.1",task:"Kickoff alignment calls (Sunstone + Partner + CFOs/POCs)",status:"In Progress",owner:"RA/Partner",start:"2026-06-01",end:"2026-06-12",dur:"2 wks",output:"Vendor scope confirmed + weekly cadence set"},{num:"4.2",task:"Targeted data follow-ups + QA",status:"In Progress",owner:"RA/Partner",start:"2026-06-15",end:"2026-06-18",dur:"4d",output:""},{num:"4.2u",task:"Negotiation plans, process and inputs complete; execution & tracking begins · Jun 18",milestone:true},{num:"4.3",task:"Execute negotiation strategies (Partner-led; PortCo-approved)",status:"In Progress",owner:"RA/Partner",start:"2026-06-21",end:"2026-09-17",dur:"~3 mos",output:""},{num:"4.4",task:"Implement concessions + confirm realization (billing/seats/terms)",status:"In Progress",owner:"RA/Partner",start:"2026-06-21",end:"2026-09-17",dur:"~3 mos",output:"Signed amendments + realized savings log"},{num:"4.5",task:"Manage & track savings (weekly cadence + Finance validation)",status:"Not Started",owner:"RA/Partner",start:"2026-09-20",end:"2026-10-08",dur:"3 wks",output:""},{num:"4.6",task:"Pilot closeout readout + scale decision package (AGM/IC)",status:"Not Started",owner:"RA/Partner",start:"2026-06-21",end:"",dur:"Ongoing",output:"AGM/IC deck + validated savings + scale plan"},{num:"4.6u",task:"Pilot readout & scale decision (AGM/IC) · Oct 22, 2026",milestone:true}]}];
-
-const primePhases=[{title:"Preferred Vendor Inventory & Current State Baseline",status:"Complete",dates:"Mar 16 – Apr 10, 2026 · 4 Weeks",tasks:[{num:"1.1",task:"Compile master list of all current vendors with existing preferred pricing agreements",status:"Complete",owner:"RA",start:"2026-03-16",end:"2026-03-20",dur:"5d",output:"Vendor inventory spreadsheet with contract terms, pricing, expiry"},{num:"1.2",task:"Categorize vendors by type (SaaS vs. Services) and functional area",status:"Complete",owner:"RA",start:"2026-03-23",end:"2026-03-27",dur:"5d",output:"Categorized vendor matrix aligned to one-pager structure"},{num:"1.3",task:"Gather and centralize all existing pricing agreements into SharePoint",status:"Complete",owner:"RA",start:"2026-03-30",end:"2026-04-03",dur:"5d",output:"Centralized document repository with all current agreements"},{num:"1.4",task:"Document current discount levels (% off list, volume tiers, bundled pricing) and key contract terms",status:"Complete",owner:"RA",start:"2026-04-06",end:"2026-04-10",dur:"5d",output:"Pricing detail log: discount %, effective dates, renewal terms"},{num:"1u",task:"Current state vendor inventory and pricing baseline complete — One Slide + SharePoint docs · Apr 10, 2026",milestone:true}]},{title:"Preferred Vendor Gap Analysis & One-Pager Content Design",status:"In Progress",dates:"Apr 13 – May 8, 2026 · 3 Weeks",tasks:[{num:"2.1",task:"Define desired end-state vendor coverage: identify target vendors where Sunstone should have preferred pricing but doesn't",status:"In Progress",owner:"RA",start:"2026-04-13",end:"2026-04-17",dur:"5d",output:"Gap analysis: target vendor wish list with rationale + priority ranking"},{num:"2.2",task:"Gather select CFO feedback (2–3) on draft desired end-state to gauge PortCo demand",status:"On Hold",owner:"RA",start:"2026-04-20",end:"2026-04-24",dur:"5d",output:"Future state vendor list refined with PortCo input"},{num:"2.2u",task:"Future state preferred vendor inventory complete · Apr 24, 2026",milestone:true},{num:"2.3",task:"Design one-pager content and layout: fields, categories, discount %, contact, renewal date",status:"Complete",owner:"RA",start:"2026-04-27",end:"2026-05-01",dur:"5d",output:"Draft one-pager template with agreed-upon fields and layout"},{num:"2.4",task:"Align with Sean on categorization framework and prioritization criteria",status:"Complete",owner:"RA",start:"2026-04-27",end:"2026-05-01",dur:"5d",output:"Approved taxonomy + content decisions documented"},{num:"2u",task:"Gap analysis complete; one-pager template and content framework approved · May 8, 2026",milestone:true}]},{title:"Preferred Vendor Outreach, Negotiation & Final One-Pager Delivery",status:"Not Started",dates:"May 11 – Jun 16, 2026 · 4 Weeks",tasks:[{num:"3.1",task:"Initiate outreach to priority gap vendors (intro calls, term sheets)",status:"Not Started",owner:"RA",start:"2026-05-11",end:"2026-05-15",dur:"5d",output:"Outreach tracker with status, contact, and next steps per vendor"},{num:"3.2",task:"Negotiate and finalize new preferred pricing terms; execute agreements where possible",status:"Not Started",owner:"RA",start:"2026-05-18",end:"2026-05-22",dur:"5d",output:"Signed or near-final preferred pricing agreements for new vendors"},{num:"3.3",task:"Populate final one-pager with all confirmed preferred vendors, pricing details, and categories",status:"Not Started",owner:"RA",start:"2026-05-25",end:"2026-05-29",dur:"5d",output:"Draft final one-pager: complete, formatted, and ready for review"},{num:"3.4",task:"POG presentation to partners; iterate as needed",status:"Not Started",owner:"RA/SL",start:"2026-06-01",end:"2026-06-05",dur:"5d",output:"Final approved one-pager distributed to portfolio"},{num:"3.4u",task:"Partner sign-off · Jun 5, 2026",milestone:true},{num:"3.5",task:"Distribute one-pager to portfolio companies; establish ongoing update and vendor-addition process",status:"Not Started",owner:"RA",start:"2026-06-05",end:"2026-06-09",dur:"5d",output:"Distribution confirmed + maintenance cadence defined"},{num:"3.6",task:"Incorporate into POG/FinOps capability slides",status:"Not Started",owner:"RA",start:"2026-06-05",end:"2026-06-09",dur:"5d",output:""},{num:"3u",task:"Sunstone Prime Program one-pager finalized, distributed to portfolio, and included in POG capability slides · Jun 16, 2026",milestone:true}]}];
-
-
-const budgetPhases=[{title:"Pre-Budget Preparation & Template Design",status:"Not Started",dates:"Sep 2026 · ~3 Weeks",tasks:[{num:"1.1",task:"Review prior-year budget process; incorporate lessons learned from 2026 cycle",status:"Not Started",owner:"RA",start:"2026-09-07",end:"2026-09-11",dur:"5d",output:"Process improvement notes + updated timeline"},{num:"1.2",task:"Build/refresh standardized 2027 budget template (P&L, headcount, capex) aligned with portfolio reporting standards",status:"Not Started",owner:"RA",start:"2026-09-14",end:"2026-09-18",dur:"5d",output:"2027 Budget Template v1 + guidance doc for CFOs"},{num:"1.3",task:"Align with partners on key assumptions, growth targets, and strategic priorities to inform budget guidance",status:"Not Started",owner:"RA/SL",start:"2026-09-21",end:"2026-09-25",dur:"5d",output:"Partner-approved budget guidance letter for CFOs"},{num:"1u",task:"Template and guidance approved; ready for CFO distribution",milestone:true}]},{title:"Portfolio Company Budget Submissions",status:"Not Started",dates:"Oct 2026 · ~4 Weeks",tasks:[{num:"2.1",task:"Distribute templates + guidance to all PortCo CFOs; kick off formal budget process",status:"Not Started",owner:"RA",start:"2026-10-05",end:"2026-10-07",dur:"3d",output:"Templates distributed + acknowledgement received from all CFOs"},{num:"2.2",task:"Hold budget kickoff calls with each PortCo CFO; answer Q&A; set internal deadlines",status:"Not Started",owner:"RA",start:"2026-10-05",end:"2026-10-09",dur:"1 wk",output:"Meeting notes + per-PortCo submission deadlines confirmed"},{num:"2.3",task:"Track submissions; follow up with outstanding CFOs",status:"Not Started",owner:"RA",start:"2026-10-12",end:"2026-10-23",dur:"2 wks",output:"Submission tracker (all PortCos)"},{num:"2.4",task:"QA all received budgets: format compliance, key ratio checks, assumptions review",status:"Not Started",owner:"RA",start:"2026-10-19",end:"2026-10-30",dur:"2 wks",output:"QA sign-off checklist per PortCo"},{num:"2u",task:"All PortCo budgets received and QA'd",milestone:true}]},{title:"Portfolio Roll-Up, Review & Partner Approval",status:"Not Started",dates:"Nov 2026 · ~3 Weeks",tasks:[{num:"3.1",task:"Consolidate all PortCo budgets into portfolio roll-up summary (revenue, EBITDA, headcount, capex)",status:"Not Started",owner:"RA",start:"2026-11-02",end:"2026-11-06",dur:"5d",output:"Portfolio 2027 Budget Roll-Up (consolidated view)"},{num:"3.2",task:"Flag outliers, concerns, and items requiring partner discussion",status:"Not Started",owner:"RA",start:"2026-11-02",end:"2026-11-06",dur:"5d",output:"Exceptions memo for partners"},{num:"3.3",task:"Partner budget review meetings; challenge sessions as needed",status:"Not Started",owner:"RA/SL",start:"2026-11-09",end:"2026-11-13",dur:"1 wk",output:"Partner meeting notes + approved/revised budgets"},{num:"3.4",task:"Finalize and distribute approved 2027 budgets; load into portfolio reporting infrastructure",status:"Not Started",owner:"RA",start:"2026-11-16",end:"2026-11-20",dur:"5d",output:"2027 approved budgets filed in SharePoint + loaded into reporting system"},{num:"3u",task:"2027 Portfolio Budget approved and loaded — full-year planning baseline established for all portfolio companies",milestone:true}]}];
-
 // ═══════════════════════════════════════════════════════════════
 // TABS
 // ═══════════════════════════════════════════════════════════════
-const TAB_IDS=['dashboard','full-year','cost-out','prime','budget'];
 function showTab(name){
-  TAB_IDS.forEach(id=>{
+  const ids=['dashboard','full-year',...D.plans.map(p=>p.id)];
+  if(!ids.includes(name)) name='dashboard';
+  currentTab=name;
+  ids.forEach(id=>{
     const el=document.getElementById('tab-'+id);
     if(el) el.classList.toggle('section-hidden',id!==name);
   });
-  document.querySelectorAll('.tb').forEach(b=>{
-    const matches=(name==='dashboard'&&b.textContent==='Dashboard')||(name==='full-year'&&b.textContent==='Full Year')||(name==='cost-out'&&b.textContent==='Cost Optimization')||(name==='prime'&&b.textContent==='Prime Program')||(name==='budget'&&b.textContent==='2027 Budget');
-    b.classList.toggle('on',matches);
-  });
+  document.querySelectorAll('#hd-tabs .tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   if(name==='full-year') renderFY();
   if(name==='dashboard') renderDashboard();
 }
@@ -1262,7 +1109,7 @@ function addLog(section){
   if(!inp||!inp.value.trim()) return;
   const now=new Date();
   const d=now.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-  logs[section].unshift({text:inp.value.trim(),date:d});
+  (logs[section]=logs[section]||[]).unshift({text:inp.value.trim(),date:d});
   inp.value='';
   renderLog(section);
   showSaved();
@@ -1270,111 +1117,46 @@ function addLog(section){
 function renderLog(s){
   const el=document.getElementById(s+'-log-list');
   if(!el) return;
-  el.innerHTML=logs[s].length===0?'<div style="font-size:11px;color:var(--ink4);font-style:italic;">No notes yet.</div>':logs[s].map(e=>`<div class="log-entry"><span class="log-date">${e.date}</span><span>${e.text}</span></div>`).join('');
+  const list=logs[s]||[];
+  el.innerHTML=list.length===0?'<div style="font-size:11px;color:var(--ink4);font-style:italic;">No notes yet.</div>':list.map(e=>`<div class="log-entry"><span class="log-date">${e.date}</span><span>${e.text}</span></div>`).join('');
 }
 
 // ═══════════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded',()=>{
-  // date
-  const d=new Date();
-  document.getElementById('hd-date').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-
-  // render phases
-  renderPhases('cost-phase-container',costPhases);
-  renderPhases('prime-phase-container',primePhases);
-  renderPhases('budget-phase-container',budgetPhases);
-
-  // style all workplan status selects
-  document.querySelectorAll('.st-sel').forEach(styleStatusSel);
-
-  // init logs
-  Object.keys(logs).forEach(renderLog);
-
-  // render active tab
-  renderDashboard();
+  document.getElementById('hd-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  setYear(initialYear());
 });
+
 // ═══════════════════════════════════════════════════════════════
-// EXPORT — bake all live data back into HTML and download
+// EXPORT — bake every year's live data back into the HTML and download
 // ═══════════════════════════════════════════════════════════════
 async function exportSnapshot(){
   const btn = document.querySelector('[onclick="exportSnapshot()"]');
   try {
-    // 1. Capture live phase/task statuses from the DOM into the phase data objects
-    //    (phase selects + task selects aren't stored in JS vars, so read them now)
-    function capturePhases(containerId, phases){
-      phases.forEach((ph,pi)=>{
-        const phId=containerId+'-ph'+pi;
-        const hdr=document.querySelector(`#${phId}-body`)?.previousElementSibling;
-        const phSel=hdr?.querySelector('.st-sel');
-        if(phSel) ph.status=phSel.value;
-        const rows=document.querySelectorAll(`#${phId}-body tbody tr`);
-        let ti=0;
-        ph.tasks.forEach(t=>{
-          if(t.milestone){ return; }
-          const row=rows[ti];
-          if(row){
-            const stSel=row.querySelector('.t-st-sel');
-            const ownSel=row.querySelector('.t-owner-sel');
-            const dates=row.querySelectorAll('.t-date-inp');
-            const dur=row.querySelector('.t-dur');
-            if(stSel) t.status=stSel.value;
-            if(ownSel) t.owner=ownSel.value;
-            if(dates[0]) t.start=dates[0].value;
-            if(dates[1]) t.end=dates[1].value;
-            if(dur) t.dur=dur.textContent;
-          }
-          ti++;
-        });
-      });
-    }
-    capturePhases('cost-phase-container',costPhases);
-    capturePhases('prime-phase-container',primePhases);
-    capturePhases('budget-phase-container',budgetPhases);
-
-    // 2. Fetch this page's own clean source file
     let html = await (await fetch(window.location.href, {cache:'no-store'})).text();
+    const START='/*YEARS-DATA-'+'START*/', END='/*YEARS-DATA-'+'END*/';
+    const a=html.indexOf(START), b=html.indexOf(END);
+    if(a<0||b<0||b<a) throw new Error('could not find the data block in the page source');
+    const data=JSON.stringify(YEARS).replace(/</g,'\\u003c');
+    html = html.slice(0,a+START.length) + data + html.slice(b);
 
-    // 3. Helper to serialize a JS data array back to source form
-    function serializeArr(arr){
-      return JSON.stringify(arr)
-        .replace(/"([a-zA-Z0-9_]+)":/g, '$1:'); // unquote keys to match source style
-    }
-
-    // 4. Replace each data block in the source via regex on the const declarations
-    function replaceConst(src, name, declarator, value){
-      const re = new RegExp('(' + declarator + '\\s+' + name + '\\s*=\\s*)\\[[\\s\\S]*?\\](;)');
-      return src.replace(re, '$1' + value + '$2');
-    }
-
-    html = replaceConst(html, 'portfolioPrograms', 'const', serializeArr(portfolioPrograms));
-    html = replaceConst(html, 'otherRows', 'let',   serializeArr(otherRows));
-    html = replaceConst(html, 'costPhases', 'const', serializeArr(costPhases));
-    html = replaceConst(html, 'primePhases','const', serializeArr(primePhases));
-    html = replaceConst(html, 'budgetPhases','const',serializeArr(budgetPhases));
-
-    // 5. Replace logs object
-    const logsRe = /(let\s+logs\s*=\s*)\{[\s\S]*?\}(;)/;
-    html = html.replace(logsRe, '$1' + JSON.stringify(logs).replace(/"([a-zA-Z0-9_]+)":/g,'$1:') + '$2');
-
-    // 6. Download as index.html
     const blob = new Blob([html], {type:'text/html'});
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'index.html';
-    document.body.appendChild(a); a.click();
-    document.body.removeChild(a);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'index.html';
+    document.body.appendChild(link); link.click();
+    document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    if(btn){ const orig=btn.innerHTML; btn.innerHTML='\u2713 Downloaded index.html'; btn.style.background='#2D7A10'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background='var(--orange)'; },2500); }
+    if(btn){ const orig=btn.innerHTML; btn.innerHTML='✓ Downloaded index.html'; btn.style.background='#2D7A10'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background='var(--orange)'; },2500); }
   } catch(e){
     console.error('Export failed:', e);
-    if(btn){ const orig=btn.innerHTML; btn.innerHTML='\u2717 Export failed'; btn.style.background='#C0392B'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background='var(--orange)'; },2500); }
+    if(btn){ const orig=btn.innerHTML; btn.innerHTML='✗ Export failed'; btn.style.background='#C0392B'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background='var(--orange)'; },2500); }
     alert('Export failed — this can happen when opening the file locally (file://). It works when the page is served from GitHub Pages. Error: ' + e.message);
   }
 }
-
 </script>
 </body>
 </html>
